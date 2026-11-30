@@ -236,7 +236,7 @@
 
 <body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
 
-  <!-- HEADER RESPONSIVE (SIN SOLAPAMIENTOS EN MÓVIL) -->
+  <!-- HEADER RESPONSIVE -->
   <header class="fixed top-0 inset-x-0 z-50 bg-[#090c14]/92 backdrop-blur-2xl border-b border-primary-container/25 shadow-[0_4px_30px_rgba(0,229,255,0.12)]">
     <div class="h-16 sm:h-20 w-full px-3 sm:px-margin-mobile lg:px-margin flex items-center justify-between gap-2 sm:gap-gutter">
       <!-- Marca + Logo -->
@@ -264,7 +264,7 @@
         </div>
       </a>
 
-      <!-- Menú Desktop -->
+      <!-- Menú Desktop con ScrollSpy -->
       <nav aria-label="Navegación principal" class="hidden xl:flex items-center gap-space-sm h-full">
         <a class="px-space-md py-space-sm font-label-md text-label-md uppercase tracking-wider text-primary-fixed-dim bg-primary-container/15 border-b-2 border-primary-container transition-all duration-200" href="#reproductor">Reproductor</a>
         <a class="px-space-md py-space-sm font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-all duration-200" href="#playlists-section">10 Playlists</a>
@@ -504,7 +504,7 @@
         </div>
       </section>
 
-      <!-- SECCIÓN 4: ÚLTIMOS ESTRENOS DEL CANAL -->
+      <!-- SECCIÓN 4: ÚLTIMOS ESTRENOS DEL CANAL (SIN SHORTS) -->
       <section id="estrenos-section" class="w-full px-margin-mobile lg:px-margin py-space-2xl bg-surface-container-lowest/60 border-t border-outline-variant/20">
         <div class="flex flex-col gap-space-lg">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-sm">
@@ -748,7 +748,7 @@
     })();
   </script>
 
-  <!-- MOTOR DE SINCRONIZACIÓN YOUTUBE + ROTACIÓN ALEATORIA + GOOGLE SHEETS -->
+  <!-- MOTOR DE SINCRONIZACIÓN YOUTUBE + ANTI-SHORTS + ROTACIÓN + SCROLLSPY + GOOGLE SHEETS -->
   <script>
     const YOUTUBE_CHANNEL_ID = "UCr1RJJXvZZDCx088iD7UqaQ";
     const APPS_SCRIPT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxWpuHWqPxHwbeBE1Bp0PyFj6hXsxaxIQziCTTtDoWEJy7BZePd9L4PNDBE1xBxvxwM/exec";
@@ -801,14 +801,23 @@
         if (!res.ok) return;
         const data = await res.json();
         if (data.status === "ok" && Array.isArray(data.items)) {
-          RECENT_VIDEOS = data.items.map(item => {
-            const vid = (item.guid || "").split(":").pop();
-            return {
-              videoId: vid,
-              title: item.title,
-              thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
-            };
-          }).filter(v => v.videoId);
+          RECENT_VIDEOS = data.items
+            .map(item => {
+              const vid = (item.guid || "").split(":").pop();
+              return {
+                videoId: vid,
+                title: item.title || "",
+                link: item.link || "",
+                thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
+              };
+            })
+            .filter(v => {
+              if (!v.videoId) return false;
+              const t = v.title.toLowerCase();
+              const isShort = t.includes("#short") || v.link.includes("/shorts/");
+              return !isShort;
+            });
+
           const statEl = document.getElementById("stat-recent-count");
           if (statEl && RECENT_VIDEOS.length > 0) statEl.textContent = RECENT_VIDEOS.length;
         }
@@ -1019,6 +1028,7 @@
       }
     }
 
+    // Acordeón FAQ
     document.querySelectorAll(".faq-item").forEach((item) => {
       const toggle = item.querySelector(".faq-toggle");
       const content = item.querySelector(".faq-content");
@@ -1038,6 +1048,37 @@
         }
       });
     });
+
+    // ScrollSpy: ilumina la pestaña activa al bajar por la página
+    (function initScrollSpy() {
+      const navLinks = Array.from(document.querySelectorAll("header nav a[href^='#']"));
+      const sections = navLinks
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      if (!sections.length || !("IntersectionObserver" in window)) return;
+
+      const activeClasses = ["text-primary-fixed-dim", "bg-primary-container/15", "border-b-2", "border-primary-container"];
+      const inactiveClasses = ["text-on-surface-variant"];
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const id = "#" + entry.target.id;
+          navLinks.forEach(link => {
+            if (link.getAttribute("href") === id) {
+              link.classList.remove(...inactiveClasses);
+              link.classList.add(...activeClasses);
+            } else {
+              link.classList.remove(...activeClasses);
+              link.classList.add(...inactiveClasses);
+            }
+          });
+        });
+      }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+
+      sections.forEach(sec => observer.observe(sec));
+    })();
 
     (async function init() {
       PLAYLISTS = shuffleArray(PLAYLISTS);
