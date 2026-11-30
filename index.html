@@ -530,7 +530,7 @@
         </div>
       </section>
 
-      <!-- SECCIÓN 5: COMUNIDAD Y ALERTAS -->
+      <!-- SECCIÓN 5: COMUNIDAD Y ALERTAS (CONECTADA A GOOGLE SHEETS) -->
       <section id="comunidad-section" class="w-full px-margin-mobile lg:px-margin py-space-2xl">
         <div class="relative w-full rounded-2xl overflow-hidden p-[1px] bg-gradient-to-r from-primary-container/40 via-secondary-container/50 to-primary-container/40 shadow-[0_0_40px_rgba(205,72,0,0.15)]">
           <div class="relative w-full rounded-2xl bg-surface-container-low/95 p-5 sm:p-space-lg md:p-space-xl flex flex-col lg:flex-row items-center justify-between gap-space-lg overflow-hidden">
@@ -551,9 +551,9 @@
               </div>
             </div>
 
-            <div class="w-full lg:w-auto max-w-md z-10">
+            <div class="w-full lg:w-auto lg:min-w-[420px] max-w-lg z-10">
               <form id="vip-form" class="flex flex-col sm:flex-row gap-2 sm:gap-space-xs" onsubmit="handleNotifySubmit(event)">
-                <input id="subscriber-email" type="email" required placeholder="Ingresa tu correo electrónico..." aria-label="Correo electrónico" class="w-full flex-1 bg-surface-container-lowest border border-outline-variant/50 rounded-lg px-4 py-3 text-on-surface placeholder:text-outline text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" />
+                <input id="subscriber-email" type="email" required placeholder="Ingresa tu correo electrónico..." aria-label="Correo electrónico" class="w-full sm:min-w-[260px] flex-1 bg-surface-container-lowest border border-outline-variant/50 rounded-lg px-4 py-3 text-on-surface placeholder:text-outline text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" />
                 <button type="submit" class="px-space-lg py-3 bg-gradient-to-r from-secondary-container to-secondary text-on-secondary-container font-label-lg text-label-lg uppercase tracking-wider rounded-lg shadow-[0_0_20px_rgba(205,72,0,0.4)] hover:brightness-110 transition-all whitespace-nowrap">
                   Avisarme
                 </button>
@@ -748,9 +748,10 @@
     })();
   </script>
 
-  <!-- MOTOR DE SINCRONIZACIÓN YOUTUBE + ROTACIÓN ALEATORIA -->
+  <!-- MOTOR DE SINCRONIZACIÓN YOUTUBE + ROTACIÓN ALEATORIA + GOOGLE SHEETS -->
   <script>
     const YOUTUBE_CHANNEL_ID = "UCr1RJJXvZZDCx088iD7UqaQ";
+    const APPS_SCRIPT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxWpuHWqPxHwbeBE1Bp0PyFj6hXsxaxIQziCTTtDoWEJy7BZePd9L4PNDBE1xBxvxwM/exec";
 
     let PLAYLISTS = [
       { id: "PLgP3S4NezI3iqPuAxdqWFlSjzipfl3Jfu", title: "GYMTECH Workout Mix · Colección 01", thumb: "" },
@@ -988,14 +989,34 @@
       renderPlaylistsGrid();
     });
 
-    function handleNotifySubmit(e) {
+    async function handleNotifySubmit(e) {
       e.preventDefault();
-      const email = document.getElementById("subscriber-email").value.trim();
+      const input = document.getElementById("subscriber-email");
+      const btn = e.target.querySelector("button[type='submit']");
       const feedback = document.getElementById("notify-feedback");
+      const email = input.value.trim();
       if (!email) return;
-      feedback.textContent = `¡Listo! Guardamos ${email}. Suscríbete también en YouTube con la campana activa para recibir alertas al instante.`;
-      feedback.classList.remove("hidden");
-      e.target.reset();
+
+      btn.disabled = true;
+      btn.textContent = "Guardando...";
+
+      try {
+        await fetch(APPS_SCRIPT_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ email: email, source: "GYMTECH Web Hub" })
+        });
+        feedback.textContent = `¡Listo! Registramos ${email} para avisarte de los próximos estrenos.`;
+        feedback.classList.remove("hidden");
+        e.target.reset();
+      } catch (err) {
+        feedback.textContent = "No se pudo conectar ahora. Intenta de nuevo en unos segundos.";
+        feedback.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Avisarme";
+      }
     }
 
     document.querySelectorAll(".faq-item").forEach((item) => {
