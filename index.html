@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GYMTECH | Música para Entrenar: Cardio, HIIT, Zumba Fitness, Techno y Fuerza</title>
-  <meta name="description" content="GYMTECH: portal oficial de música para entrenamiento físico. Explora todas nuestras playlists y sesiones para Cardio, HIIT, Zumba Fitness, Hard Techno, Bass Intensity, Fuerza y Podcasts." />
+  <meta name="description" content="GYMTECH: portal oficial de música para entrenamiento físico. Explora nuestras 10 playlists y sesiones para Cardio, HIIT, Zumba Fitness, Hard Techno, Fuerza y Podcasts." />
   <meta name="keywords" content="GYMTECH, música para entrenar, música gym, música cardio HIIT, música para Zumba Fitness, techno para entrenar, música entrenamiento pesado, playlists gym" />
   <meta name="author" content="GYMTECH" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -18,11 +18,6 @@
   <meta property="og:title" content="GYMTECH | Música para Entrenar: Cardio, HIIT, Zumba y Fuerza" />
   <meta property="og:description" content="Todas las sesiones y playlists oficiales de GYMTECH organizadas por estilo de entrenamiento. Dale play y entrena sin pausas." />
   <meta property="og:url" content="https://gymtech25-ai.github.io/" />
-
-  <!-- Twitter / X Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GYMTECH | Música para Entrenar: Cardio, HIIT, Zumba y Fuerza" />
-  <meta name="twitter:description" content="Playlists y sesiones musicales diseñadas para potenciar tu energía en el gimnasio, cardio, HIIT y Zumba Fitness." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -83,36 +78,6 @@
         "name": "GYMTECH · Música para Entrenamiento Físico",
         "inLanguage": "es",
         "publisher": { "@id": "https://gymtech25-ai.github.io/#brand" }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://gymtech25-ai.github.io/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Qué tipo de música y contenido publica el canal GYMTECH?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "GYMTECH produce sesiones musicales diseñadas para entrenamiento físico: Cardio y HIIT, Zumba Fitness, Techno / Bass Intensity, entrenamiento pesado de fuerza y episodios de GYMTECH Podcast sobre entrenamiento inteligente."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Puedo reproducir las playlists completas de GYMTECH en mi gimnasio o clase?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí. En esta web puedes seleccionar cualquiera de nuestras 10 playlists temáticas y reproducirla de forma continua sin interrupciones desde tu celular, tablet o computador."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cómo se actualiza el catálogo de videos en esta página?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "La página está conectada directamente con el canal oficial de GYMTECH y sus listas de reproducción en YouTube, cargando automáticamente las nuevas sesiones y rotándolas de forma aleatoria para descubrir distintos entrenamientos."
-            }
-          }
-        ]
       }
     ]
   }
@@ -138,8 +103,8 @@
       <nav aria-label="Secciones principales" class="hidden lg:flex items-center gap-6 text-xs uppercase tracking-wider font-bold text-slate-300">
         <a href="#reproductor" class="hover:text-cyan transition-colors">Reproductor</a>
         <a href="#playlists-hub" class="hover:text-cyan transition-colors">10 Playlists</a>
-        <a href="#sesiones" class="hover:text-cyan transition-colors">Todos los Videos</a>
-        <a href="#comunidad" class="hover:text-orange transition-colors">Estrenos</a>
+        <a href="#estrenos" class="hover:text-cyan transition-colors">Estrenos</a>
+        <a href="#comunidad" class="hover:text-orange transition-colors">Alertas</a>
         <a href="#faq" class="hover:text-cyan transition-colors">FAQ</a>
       </nav>
 
@@ -147,7 +112,7 @@
         <button
           type="button"
           onclick="manualShuffle()"
-          title="Mezclar videos aleatoriamente"
+          title="Cambiar a playlist o sesión aleatoria"
           class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-cardHigh border border-cyan/30 hover:border-cyan text-cyan text-xs font-extrabold uppercase tracking-wider transition-all"
         >
           <span class="material-symbols-outlined text-[17px]">shuffle</span>
@@ -178,7 +143,7 @@
         <div class="lg:col-span-5 space-y-5">
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cardHigh border border-cyan/30 text-cyan text-xs font-bold uppercase tracking-wider">
             <span class="w-2 h-2 rounded-full bg-lime animate-pulse"></span>
-            <span id="live-status-badge">Sincronizado con el Canal Oficial</span>
+            <span>Canal Oficial GYMTECH · 10 Playlists</span>
           </div>
 
           <h1 class="font-display text-3xl sm:text-5xl font-bold leading-[1.08] tracking-tight text-white">
@@ -186,30 +151,30 @@
           </h1>
 
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Portal oficial de <strong>GYMTECH</strong>: todas nuestras playlists y sesiones conectadas en tiempo real para <strong>Cardio &amp; HIIT</strong>, <strong>Zumba Fitness</strong>, <strong>Techno</strong>, <strong>Entrenamiento Pesado</strong> y <strong>GYMTECH Podcast</strong>.
+            Portal oficial de <strong>GYMTECH</strong>: reproduce nuestras 10 playlists temáticas de corrido para <strong>Cardio &amp; HIIT</strong>, <strong>Zumba Fitness</strong>, <strong>Techno</strong>, <strong>Entrenamiento Pesado</strong> y <strong>GYMTECH Podcast</strong>.
           </p>
 
           <div class="flex flex-col sm:flex-row gap-3 pt-1">
-            <a href="#sesiones" class="px-5 py-3.5 rounded-xl bg-cyan text-slate-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider text-center hover:brightness-110 transition-all">
-              Explorar Todos los Videos ↓
+            <a href="#playlists-hub" class="px-5 py-3.5 rounded-xl bg-cyan text-slate-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider text-center hover:brightness-110 transition-all">
+              Ver las 10 Playlists ↓
             </a>
             <a href="https://www.youtube.com/channel/UCr1RJJXvZZDCx088iD7UqaQ?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-cardHigh border border-white/10 hover:border-cyan/40 text-white font-bold text-xs sm:text-sm uppercase tracking-wider text-center transition-all">
-              Canal Oficial YouTube ↗
+              Abrir Canal en YouTube ↗
             </a>
           </div>
 
-          <!-- Métricas Dinámicas -->
+          <!-- Métricas y Control de Rotación -->
           <div class="grid grid-cols-3 gap-2.5 pt-2 text-center">
             <div class="p-3 rounded-xl bg-card border border-white/5">
-              <div class="font-display text-lg sm:text-xl font-bold text-cyan" id="stat-total-videos">--</div>
-              <div class="text-[11px] text-slate-400 uppercase">Videos Cargados</div>
-            </div>
-            <div class="p-3 rounded-xl bg-card border border-white/5">
               <div class="font-display text-lg sm:text-xl font-bold text-orange">10</div>
-              <div class="text-[11px] text-slate-400 uppercase">Playlists Activas</div>
+              <div class="text-[11px] text-slate-400 uppercase">Playlists</div>
             </div>
             <div class="p-3 rounded-xl bg-card border border-white/5">
-              <button type="button" onclick="toggleAutoRotate()" id="rotate-toggle-btn" class="w-full text-center">
+              <div class="font-display text-lg sm:text-xl font-bold text-cyan" id="stat-recent-count">15+</div>
+              <div class="text-[11px] text-slate-400 uppercase">Estrenos</div>
+            </div>
+            <div class="p-3 rounded-xl bg-card border border-white/5">
+              <button type="button" onclick="toggleAutoRotate()" class="w-full text-center">
                 <div class="font-display text-lg sm:text-xl font-bold text-lime" id="rotate-state-label">AUTO ON</div>
                 <div class="text-[11px] text-slate-400 uppercase">Rotación 3 min</div>
               </button>
@@ -222,11 +187,11 @@
           <div class="rounded-2xl bg-card border border-white/10 p-3 sm:p-4 shadow-2xl space-y-3">
             <div class="flex items-center justify-between gap-2 px-1">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="px-2.5 py-0.5 rounded bg-cyan/15 text-cyan text-[11px] font-bold uppercase shrink-0" id="player-cat">GYMTECH</span>
-                <h2 class="font-bold text-sm sm:text-base text-white truncate" id="player-title">Cargando sesión aleatoria...</h2>
+                <span class="px-2.5 py-0.5 rounded bg-orange/20 text-orange text-[11px] font-bold uppercase shrink-0" id="player-cat">PLAYLIST ACTIVA</span>
+                <h2 class="font-bold text-sm sm:text-base text-white truncate" id="player-title">GYMTECH Workout Mix</h2>
               </div>
-              <a id="player-yt-link" href="https://www.youtube.com/channel/UCr1RJJXvZZDCx088iD7UqaQ" target="_blank" rel="noopener noreferrer" class="text-xs text-orange hover:underline font-bold shrink-0">
-                Abrir en YouTube ↗
+              <a id="player-yt-link" href="https://www.youtube.com/channel/UCr1RJJXvZZDCx088iD7UqaQ" target="_blank" rel="noopener noreferrer" class="text-xs text-cyan hover:underline font-bold shrink-0">
+                Ver en YouTube ↗
               </a>
             </div>
 
@@ -234,9 +199,8 @@
               <iframe
                 id="main-yt-iframe"
                 class="w-full h-full"
-                src=""
+                src="https://www.youtube-nocookie.com/embed/videoseries?list=PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq"
                 title="Reproductor Oficial GYMTECH"
-                loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen
               ></iframe>
@@ -244,10 +208,10 @@
 
             <div class="p-3 rounded-xl bg-bg/80 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <p id="player-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Sesión oficial de entrenamiento físico producida por GYMTECH.
+                Reproducción continua sin pausas. Usa el botón de lista arriba a la derecha del video para saltar entre pistas.
               </p>
-              <button type="button" onclick="manualShuffle()" class="px-3 py-1.5 rounded-lg bg-cardHigh hover:bg-cyan hover:text-slate-950 text-cyan text-xs font-extrabold uppercase tracking-wider transition-all shrink-0 self-start sm:self-center">
-                Siguiente Aleatorio ↻
+              <button type="button" onclick="manualShuffle()" class="px-3.5 py-2 rounded-lg bg-cardHigh hover:bg-cyan hover:text-slate-950 text-cyan text-xs font-extrabold uppercase tracking-wider transition-all shrink-0 self-start sm:self-center">
+                Cambiar Aleatorio ↻
               </button>
             </div>
           </div>
@@ -255,69 +219,66 @@
       </div>
     </section>
 
-    <!-- HUB DE LAS 10 PLAYLISTS OFICIALES (REPRODUCCIÓN CONTINUA) -->
-    <section id="playlists-hub" class="px-4 sm:px-6 pt-12 pb-6 max-w-7xl mx-auto space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-orange">Listas de Reproducción Oficiales</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">10 Playlists Listas para Entrenar de Corrido</h2>
-        </div>
-        <span class="text-xs text-slate-400">Haz clic en cualquier playlist para cargarla completa en el reproductor superior</span>
-      </div>
-
-      <div id="playlists-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        <!-- Poblado automáticamente con los títulos reales de las 10 playlists -->
-      </div>
-    </section>
-
-    <!-- CATÁLOGO COMPLETO DE VIDEOS POR CATEGORÍA -->
-    <section id="sesiones" class="px-4 sm:px-6 py-10 sm:py-14 max-w-7xl mx-auto space-y-6">
+    <!-- LAS 10 PLAYLISTS OFICIALES CON MINIATURA REAL DE YOUTUBE -->
+    <section id="playlists-hub" class="px-4 sm:px-6 py-12 sm:py-16 max-w-7xl mx-auto space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-cyan">Biblioteca Completa y Aleatoria</span>
-          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Todas las Sesiones del Canal</h2>
+          <span class="text-xs font-bold uppercase tracking-widest text-orange">Reproducción Continua por Disciplina</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Las 10 Playlists Oficiales de GYMTECH</h2>
         </div>
 
-        <!-- Buscador -->
-        <div class="relative w-full md:w-80">
-          <span class="material-symbols-outlined text-slate-400 text-[18px] absolute left-3 top-1/2 -translate-y-1/2">search</span>
-          <input
-            id="video-search"
-            type="search"
-            placeholder="Buscar video, estilo, podcast, cardio..."
-            aria-label="Buscar sesiones musicales"
-            class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-card border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan"
-          />
+        <div class="flex items-center gap-2 w-full md:w-auto">
+          <div class="relative flex-1 md:w-72">
+            <span class="material-symbols-outlined text-slate-400 text-[18px] absolute left-3 top-1/2 -translate-y-1/2">search</span>
+            <input
+              id="playlist-search"
+              type="search"
+              placeholder="Filtrar playlist (Zumba, Podcast, Cardio...)"
+              aria-label="Filtrar playlists"
+              class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-card border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan"
+            />
+          </div>
+          <button type="button" onclick="manualShuffle()" class="px-3.5 py-2.5 rounded-xl bg-cardHigh border border-white/10 hover:border-cyan text-cyan text-xs font-extrabold uppercase shrink-0">
+            Mezclar ↻
+          </button>
         </div>
       </div>
 
-      <!-- Filtros Dinámicos por Playlist -->
-      <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <!-- Generado dinámicamente con el nombre real de cada playlist -->
-      </div>
-
-      <div class="flex items-center justify-between text-xs text-slate-400">
-        <span id="results-counter">Cargando catálogo desde YouTube...</span>
-        <button type="button" onclick="manualShuffle()" class="text-cyan hover:underline font-bold">Mezclar orden ahora ↻</button>
-      </div>
-
-      <!-- Grilla de Videos -->
-      <div id="videos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Poblado dinámicamente -->
+      <div id="playlists-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+        <!-- Poblado al instante y enriquecido con YouTube oEmbed -->
       </div>
     </section>
 
-    <!-- CAPTURA DE COMUNIDAD / ALERTAS DE NUEVOS VIDEOS -->
-    <section id="comunidad" class="px-4 sm:px-6 py-12 bg-card/60 border-y border-white/5">
+    <!-- ÚLTIMOS ESTRENOS DEL CANAL (SINCRONIZACIÓN AUTOMÁTICA) -->
+    <section id="estrenos" class="px-4 sm:px-6 py-12 bg-card/40 border-y border-white/5">
+      <div class="max-w-7xl mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-cyan">Feed Automático del Canal</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">Últimos Videos Publicados en GYMTECH</h2>
+          </div>
+          <a href="https://www.youtube.com/channel/UCr1RJJXvZZDCx088iD7UqaQ/videos" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold uppercase tracking-wider text-orange hover:underline">
+            Ver todos en YouTube ↗
+          </a>
+        </div>
+
+        <div id="recent-videos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Poblado automáticamente desde el canal -->
+        </div>
+      </div>
+    </section>
+
+    <!-- COMUNIDAD Y ALERTAS -->
+    <section id="comunidad" class="px-4 sm:px-6 py-12 sm:py-16">
       <div class="max-w-4xl mx-auto rounded-3xl bg-gradient-to-r from-cardHigh via-card to-cardHigh border border-cyan/25 p-6 sm:p-10 text-center space-y-5 shadow-2xl">
         <span class="inline-block px-3 py-1 rounded-full bg-orange/20 text-orange text-xs font-extrabold uppercase tracking-wider">
           Comunidad GYMTECH
         </span>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
-          No te pierdas ningún estreno de entrenamiento
+          Recibe aviso cuando salga un nuevo mix de entrenamiento
         </h2>
         <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
-          Suscríbete al canal oficial con la campana activa o registra tu correo para recibir aviso cuando publiquemos nuevas sesiones de Cardio, Zumba, Techno, Fuerza o episodios del Podcast.
+          Suscríbete al canal oficial con la campana activa o registra tu correo para enterarte de las nuevas sesiones de Cardio, Zumba, Techno, Fuerza y episodios del Podcast.
         </p>
 
         <form id="notify-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-2.5 pt-1" onsubmit="handleNotifySubmit(event)">
@@ -337,8 +298,8 @@
       </div>
     </section>
 
-    <!-- PREGUNTAS FRECUENTES (SEO INFORMACIONAL) -->
-    <section id="faq" class="px-4 sm:px-6 py-12 sm:py-16 max-w-4xl mx-auto space-y-6">
+    <!-- FAQ -->
+    <section id="faq" class="px-4 sm:px-6 pb-16 max-w-4xl mx-auto space-y-6">
       <div class="text-center space-y-1">
         <span class="text-xs font-bold uppercase tracking-widest text-cyan">Guía de Entrenamiento</span>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Preguntas Frecuentes sobre GYMTECH</h2>
@@ -361,17 +322,7 @@
             <span class="text-cyan font-bold group-open:rotate-45 transition-transform">+</span>
           </summary>
           <p class="text-slate-300 text-sm mt-3 leading-relaxed">
-            Sí. En la sección de Playlists puedes elegir cualquiera de nuestras 10 listas temáticas y reproducirla de principio a fin sin interrupciones.
-          </p>
-        </details>
-
-        <details class="group rounded-2xl bg-card border border-white/10 p-5">
-          <summary class="font-bold text-base text-white cursor-pointer list-none flex items-center justify-between gap-2">
-            <span>¿Cómo se actualiza esta página cuando salen nuevos videos?</span>
-            <span class="text-cyan font-bold group-open:rotate-45 transition-transform">+</span>
-          </summary>
-          <p class="text-slate-300 text-sm mt-3 leading-relaxed">
-            El portal lee automáticamente el feed oficial de GYMTECH y sus 10 listas de reproducción en YouTube, incorporando cada estreno y rotando las recomendaciones aleatoriamente.
+            Sí. Toca cualquiera de nuestras 10 playlists y se reproducirá completa de principio a fin en el reproductor superior.
           </p>
         </details>
       </div>
@@ -392,28 +343,24 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // CONFIGURACIÓN REAL DE GYMTECH (CANAL + 10 PLAYLISTS)
-    // =========================================================================
     const YOUTUBE_CHANNEL_ID = "UCr1RJJXvZZDCx088iD7UqaQ";
 
-    const GYMTECH_PLAYLISTS = [
-      { id: "PLgP3S4NezI3iqPuAxdqWFlSjzipfl3Jfu", fallbackTitle: "Sesiones GYMTECH #1" },
-      { id: "PLgP3S4NezI3gmqAq3DoIQdtpU0lqKNtCG", fallbackTitle: "Sesiones GYMTECH #2" },
-      { id: "PLgP3S4NezI3iC8SOfyUKocsX9EsyFD3oZ", fallbackTitle: "Sesiones GYMTECH #3" },
-      { id: "PLgP3S4NezI3jUqQuN6bDRtecntYabYj5s", fallbackTitle: "Sesiones GYMTECH #4" },
-      { id: "PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq", fallbackTitle: "Zumba & Cardio Flow" },
-      { id: "PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ", fallbackTitle: "Sesiones GYMTECH #6" },
-      { id: "PLgP3S4NezI3iHGeUgcTxSAQY9tQ0A05i8", fallbackTitle: "Sesiones GYMTECH #7" },
-      { id: "PLgP3S4NezI3glitCluDKSrmJoLLhlSBWH", fallbackTitle: "Sesiones GYMTECH #8" },
-      { id: "PLgP3S4NezI3jtOENJdgGjgo1AFNW7mf9p", fallbackTitle: "Sesiones GYMTECH #9" },
-      { id: "PLgP3S4NezI3j-tmm_5W1nv6O_oF5C8EAi", fallbackTitle: "GYMTECH Podcast" }
+    // Tus 10 Playlists oficiales (se enriquecen automáticamente con título y portada real via YouTube oEmbed)
+    let PLAYLISTS = [
+      { id: "PLgP3S4NezI3iqPuAxdqWFlSjzipfl3Jfu", title: "GYMTECH Workout Mix · Colección 01", thumb: "" },
+      { id: "PLgP3S4NezI3gmqAq3DoIQdtpU0lqKNtCG", title: "GYMTECH Workout Mix · Colección 02", thumb: "" },
+      { id: "PLgP3S4NezI3iC8SOfyUKocsX9EsyFD3oZ", title: "GYMTECH Workout Mix · Colección 03", thumb: "" },
+      { id: "PLgP3S4NezI3jUqQuN6bDRtecntYabYj5s", title: "GYMTECH Workout Mix · Colección 04", thumb: "" },
+      { id: "PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq", title: "Zumba & Cardio Flow: Rutinas de Ritmo Dinámico", thumb: "" },
+      { id: "PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ", title: "GYMTECH Workout Mix · Colección 06", thumb: "" },
+      { id: "PLgP3S4NezI3iHGeUgcTxSAQY9tQ0A05i8", title: "GYMTECH Workout Mix · Colección 07", thumb: "" },
+      { id: "PLgP3S4NezI3glitCluDKSrmJoLLhlSBWH", title: "GYMTECH Workout Mix · Colección 08", thumb: "" },
+      { id: "PLgP3S4NezI3jtOENJdgGjgo1AFNW7mf9p", title: "GYMTECH Workout Mix · Colección 09", thumb: "" },
+      { id: "PLgP3S4NezI3j-tmm_5W1nv6O_oF5C8EAi", title: "GYMTECH Podcast: Entrenamiento Inteligente", thumb: "" }
     ];
 
-    let PLAYLIST_META = GYMTECH_PLAYLISTS.map(p => ({ ...p, title: p.fallbackTitle, count: 0, thumb: "" }));
-    let ALL_VIDEOS = [];
-    let activePlaylistId = "all";
-    let searchQuery = "";
+    let RECENT_VIDEOS = [];
+    let playlistSearch = "";
     let autoRotateEnabled = true;
     let autoRotateTimer = null;
     const ROTATE_INTERVAL_MS = 180000; // 3 minutos
@@ -427,230 +374,104 @@
       return copy;
     }
 
-    function extractVideoId(item) {
-      if (item.guid && item.guid.includes(":")) {
-        return item.guid.split(":").pop();
-      }
+    // 1. Consulta oficial directa a YouTube oEmbed (sin proxies, CORS nativo, sin límite)
+    async function hydratePlaylistsFromYouTube() {
+      await Promise.allSettled(
+        PLAYLISTS.map(async (pl) => {
+          const url = `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/playlist?list=${pl.id}`)}&format=json`;
+          const res = await fetch(url);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data.title) pl.title = data.title;
+          if (data.thumbnail_url) pl.thumb = data.thumbnail_url;
+        })
+      );
+    }
+
+    // 2. Una sola consulta liviana para traer los últimos 15 videos del canal
+    async function fetchRecentChannelVideos() {
       try {
-        return new URL(item.link).searchParams.get("v") || "";
-      } catch {
-        return "";
+        const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`;
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.status === "ok" && Array.isArray(data.items)) {
+          RECENT_VIDEOS = data.items.map(item => {
+            const vid = (item.guid || "").split(":").pop();
+            return {
+              videoId: vid,
+              title: item.title,
+              thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
+            };
+          }).filter(v => v.videoId);
+          document.getElementById("stat-recent-count").textContent = RECENT_VIDEOS.length;
+        }
+      } catch (e) {
+        console.warn("Feed reciente en espera:", e);
       }
     }
 
-    async function fetchRss(feedUrl) {
-      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`;
-      const res = await fetch(apiUrl);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      return res.json();
-    }
-
-    async function loadAllYouTubeData() {
-      const statusBadge = document.getElementById("live-status-badge");
-      const videoMap = new Map();
-
-      // 1. Descargar todas las 10 playlists en paralelo
-      const playlistPromises = GYMTECH_PLAYLISTS.map(async (pl, idx) => {
-        try {
-          const data = await fetchRss(`https://www.youtube.com/feeds/videos.xml?playlist_id=${pl.id}`);
-          if (data.status === "ok" && Array.isArray(data.items)) {
-            const realTitle = (data.feed && data.feed.title) ? data.feed.title : pl.fallbackTitle;
-            PLAYLIST_META[idx].title = realTitle;
-            PLAYLIST_META[idx].count = data.items.length;
-
-            data.items.forEach((item, itemIdx) => {
-              const vid = extractVideoId(item);
-              if (!vid) return;
-              if (itemIdx === 0 && !PLAYLIST_META[idx].thumb) {
-                PLAYLIST_META[idx].thumb = `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
-              }
-              if (!videoMap.has(vid)) {
-                videoMap.set(vid, {
-                  videoId: vid,
-                  title: item.title,
-                  pubDate: item.pubDate || "",
-                  playlistIds: [pl.id],
-                  primaryPlaylistId: pl.id,
-                  primaryPlaylistTitle: realTitle
-                });
-              } else {
-                const existing = videoMap.get(vid);
-                if (!existing.playlistIds.includes(pl.id)) {
-                  existing.playlistIds.push(pl.id);
-                }
-              }
-            });
-          }
-        } catch (err) {
-          console.warn("No se pudo leer playlist:", pl.id, err);
-        }
-      });
-
-      // 2. Descargar también los últimos estrenos directos del canal
-      const channelPromise = (async () => {
-        try {
-          const data = await fetchRss(`https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`);
-          if (data.status === "ok" && Array.isArray(data.items)) {
-            data.items.forEach(item => {
-              const vid = extractVideoId(item);
-              if (!vid || videoMap.has(vid)) return;
-              videoMap.set(vid, {
-                videoId: vid,
-                title: item.title,
-                pubDate: item.pubDate || "",
-                playlistIds: ["recent"],
-                primaryPlaylistId: "recent",
-                primaryPlaylistTitle: "Estrenos Recientes"
-              });
-            });
-          }
-        } catch (err) {
-          console.warn("No se pudo leer feed del canal:", err);
-        }
-      })();
-
-      await Promise.allSettled([...playlistPromises, channelPromise]);
-
-      ALL_VIDEOS = shuffleArray(Array.from(videoMap.values()));
-      document.getElementById("stat-total-videos").textContent = ALL_VIDEOS.length || "10+";
-      if (statusBadge) {
-        statusBadge.textContent = ALL_VIDEOS.length > 0
-          ? `${ALL_VIDEOS.length} Sesiones Sincronizadas · Modo Aleatorio`
-          : "Playlists Oficiales Activas";
-      }
-    }
-
-    function playSingleVideo(index) {
-      const v = ALL_VIDEOS[index];
-      if (!v) return;
-      document.getElementById("main-yt-iframe").src = `https://www.youtube-nocookie.com/embed/${v.videoId}?rel=0`;
-      document.getElementById("player-cat").textContent = v.primaryPlaylistTitle;
-      document.getElementById("player-title").textContent = v.title;
-      document.getElementById("player-desc").textContent = `Reproduciendo sesión oficial de "${v.primaryPlaylistTitle}". Puedes cambiar a cualquier otra lista o activar una sesión aleatoria cuando quieras.`;
-      document.getElementById("player-yt-link").href = `https://www.youtube.com/watch?v=${v.videoId}`;
-    }
-
-    function playFullPlaylist(playlistId) {
-      const pl = PLAYLIST_META.find(p => p.id === playlistId);
+    function playPlaylist(playlistId, shouldScroll = false) {
+      const pl = PLAYLISTS.find(p => p.id === playlistId) || PLAYLISTS[0];
       if (!pl) return;
-      stopAutoRotate();
       document.getElementById("main-yt-iframe").src = `https://www.youtube-nocookie.com/embed/videoseries?list=${pl.id}`;
       document.getElementById("player-cat").textContent = "PLAYLIST COMPLETA";
       document.getElementById("player-title").textContent = pl.title;
-      document.getElementById("player-desc").textContent = `Reproducción continua de toda la lista "${pl.title}". Usa el ícono de lista arriba a la derecha del reproductor para saltar entre pistas.`;
+      document.getElementById("player-desc").textContent = `Reproducción continua de "${pl.title}". Abre el menú superior derecho del video para ver todas las pistas de esta lista.`;
       document.getElementById("player-yt-link").href = `https://www.youtube.com/playlist?list=${pl.id}`;
+      if (shouldScroll) {
+        stopAutoRotate();
+        document.getElementById("reproductor").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function playSingleVideo(videoId, title) {
+      stopAutoRotate();
+      document.getElementById("main-yt-iframe").src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+      document.getElementById("player-cat").textContent = "ESTRENO GYMTECH";
+      document.getElementById("player-title").textContent = title;
+      document.getElementById("player-desc").textContent = `Reproduciendo sesión oficial de GYMTECH. Suscríbete al canal para no perderte nuevos lanzamientos.`;
+      document.getElementById("player-yt-link").href = `https://www.youtube.com/watch?v=${videoId}`;
       document.getElementById("reproductor").scrollIntoView({ behavior: "smooth" });
     }
 
-    function renderPlaylistsHub() {
-      const container = document.getElementById("playlists-cards");
-      if (!container) return;
-
-      container.innerHTML = PLAYLIST_META.map((pl, idx) => `
-        <div class="rounded-2xl bg-card border border-white/10 hover:border-orange/50 p-3.5 flex flex-col justify-between gap-3 transition-all group shadow-md">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-mono font-bold text-orange uppercase">Playlist #${String(idx + 1).padStart(2, "0")}</span>
-              ${pl.count > 0 ? `<span class="text-[10px] font-bold text-slate-400">${pl.count} videos</span>` : ""}
-            </div>
-            <h3 class="font-bold text-xs sm:text-sm text-white leading-snug line-clamp-2 group-hover:text-cyan transition-colors">
-              ${pl.title}
-            </h3>
-          </div>
-          <div class="flex items-center gap-1.5 pt-1">
-            <button type="button" onclick="playFullPlaylist('${pl.id}')" class="flex-1 py-2 px-2.5 rounded-lg bg-cardHigh hover:bg-orange hover:text-slate-950 text-orange text-[11px] font-extrabold uppercase tracking-wider transition-all">
-              ▶ Play Lista
-            </button>
-            <button type="button" onclick="filterByPlaylist('${pl.id}', true)" class="py-2 px-2.5 rounded-lg bg-bg border border-white/10 hover:border-cyan text-slate-300 hover:text-cyan text-[11px] font-bold transition-all" title="Filtrar videos de esta lista">
-              Ver
-            </button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function renderFilterButtons() {
-      const bar = document.getElementById("category-filters");
-      if (!bar) return;
-
-      const items = [
-        { id: "all", label: `Todas (${ALL_VIDEOS.length})` },
-        ...PLAYLIST_META.map(pl => ({
-          id: pl.id,
-          label: pl.count > 0 ? `${pl.title} (${pl.count})` : pl.title
-        }))
-      ];
-
-      bar.innerHTML = items.map(item => {
-        const isActive = activePlaylistId === item.id;
-        const cls = isActive
-          ? "bg-cyan text-slate-950 font-extrabold shadow-md shadow-cyan/20"
-          : "bg-cardHigh text-slate-300 font-bold hover:text-white";
-        return `<button type="button" onclick="filterByPlaylist('${item.id}', false)" class="px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider transition-all shrink-0 ${cls}">
-          ${item.label}
-        </button>`;
-      }).join("");
-    }
-
-    function renderVideosGrid() {
-      const grid = document.getElementById("videos-grid");
-      const counter = document.getElementById("results-counter");
-      const q = searchQuery.toLowerCase().trim();
-
-      if (ALL_VIDEOS.length === 0) {
-        counter.textContent = "Mostrando las 10 listas oficiales arriba";
-        grid.innerHTML = `
-          <div class="col-span-full text-center py-10 px-4 rounded-2xl bg-card border border-white/10 space-y-3">
-            <p class="text-slate-300 text-sm">Selecciona cualquiera de las <strong>10 Playlists Oficiales</strong> arriba para reproducir toda la música de GYMTECH de forma continua.</p>
-          </div>`;
-        return;
-      }
-
-      const filtered = ALL_VIDEOS
-        .map((item, originalIndex) => ({ ...item, originalIndex }))
-        .filter(item => {
-          const matchPl = activePlaylistId === "all" || item.playlistIds.includes(activePlaylistId);
-          if (!matchPl) return false;
-          if (!q) return true;
-          return `${item.title} ${item.primaryPlaylistTitle}`.toLowerCase().includes(q);
-        });
-
-      counter.textContent = `Mostrando ${filtered.length} de ${ALL_VIDEOS.length} sesiones (orden aleatorio activo)`;
+    function renderPlaylistsGrid() {
+      const grid = document.getElementById("playlists-grid");
+      const q = playlistSearch.toLowerCase().trim();
+      const filtered = q
+        ? PLAYLISTS.filter(p => p.title.toLowerCase().includes(q))
+        : PLAYLISTS;
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 rounded-2xl bg-card border border-white/10 text-slate-400">No hay videos que coincidan con "${searchQuery}".</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-10 rounded-2xl bg-card border border-white/10 text-slate-400">No encontramos playlists con "${playlistSearch}".</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(v => `
+      grid.innerHTML = filtered.map((pl, idx) => `
         <article class="rounded-2xl bg-card border border-white/10 hover:border-cyan/50 overflow-hidden flex flex-col justify-between transition-all group shadow-lg">
           <div>
-            <button type="button" onclick="selectVideoAndScroll(${v.originalIndex})" class="relative w-full aspect-video bg-slate-950 overflow-hidden block text-left">
-              <img
-                src="https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg"
-                alt="${v.title} - GYMTECH"
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent opacity-80"></div>
-              <span class="absolute top-3 left-3 max-w-[80%] truncate px-2.5 py-1 rounded-md bg-bg/85 border border-white/10 text-[10px] font-extrabold uppercase text-cyan">${v.primaryPlaylistTitle}</span>
-              <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                <span class="material-symbols-outlined text-[22px]">play_arrow</span>
+            <button type="button" onclick="playPlaylist('${pl.id}', true)" class="relative w-full aspect-video bg-slate-950 overflow-hidden block text-left">
+              ${pl.thumb
+                ? `<img src="${pl.thumb}" alt="${pl.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`
+                : `<div class="w-full h-full bg-gradient-to-br from-cardHigh via-slate-900 to-bg flex items-center justify-center"><span class="font-display text-2xl font-bold text-cyan/40">GYMTECH</span></div>`
+              }
+              <div class="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent opacity-85"></div>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-bg/85 border border-white/10 font-mono text-[10px] font-bold text-orange">LISTA #${String(idx + 1).padStart(2, "0")}</span>
+              <span class="absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-[20px]">playlist_play</span>
               </span>
             </button>
-
-            <div class="p-4 sm:p-5">
-              <h3 class="font-bold text-sm sm:text-base text-white leading-snug group-hover:text-cyan transition-colors">
-                <button type="button" onclick="selectVideoAndScroll(${v.originalIndex})" class="text-left">${v.title}</button>
+            <div class="p-3.5">
+              <h3 class="font-bold text-xs sm:text-sm text-white leading-snug group-hover:text-cyan transition-colors">
+                <button type="button" onclick="playPlaylist('${pl.id}', true)" class="text-left">${pl.title}</button>
               </h3>
             </div>
           </div>
-
-          <div class="px-4 sm:px-5 pb-4 pt-2.5 flex items-center justify-between gap-2 border-t border-white/5">
-            <button type="button" onclick="selectVideoAndScroll(${v.originalIndex})" class="text-xs font-extrabold uppercase tracking-wider text-cyan hover:underline">
-              ▶ Reproducir Aquí
+          <div class="px-3.5 pb-3.5 pt-2 border-t border-white/5 flex items-center justify-between gap-2">
+            <button type="button" onclick="playPlaylist('${pl.id}', true)" class="text-[11px] font-extrabold uppercase tracking-wider text-cyan hover:underline">
+              ▶ Play Lista
             </button>
-            <a href="https://www.youtube.com/watch?v=${v.videoId}&list=${v.primaryPlaylistId}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-300 hover:text-orange">
+            <a href="https://www.youtube.com/playlist?list=${pl.id}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-slate-400 hover:text-orange">
               YouTube ↗
             </a>
           </div>
@@ -658,42 +479,61 @@
       `).join("");
     }
 
-    function filterByPlaylist(playlistId, shouldScroll) {
-      activePlaylistId = playlistId;
-      renderFilterButtons();
-      renderVideosGrid();
-      if (shouldScroll) {
-        document.getElementById("sesiones").scrollIntoView({ behavior: "smooth" });
+    function renderRecentVideos() {
+      const grid = document.getElementById("recent-videos-grid");
+      if (RECENT_VIDEOS.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-card border border-white/10 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-300">Explora directamente todos los estrenos recientes en nuestro canal oficial de YouTube.</p>
+            <a href="https://www.youtube.com/channel/UCr1RJJXvZZDCx088iD7UqaQ/videos" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-red-600 text-white text-xs font-extrabold uppercase tracking-wider shrink-0">
+              Abrir Videos en YouTube ↗
+            </a>
+          </div>`;
+        return;
       }
-    }
 
-    function selectVideoAndScroll(index) {
-      stopAutoRotate();
-      playSingleVideo(index);
-      document.getElementById("reproductor").scrollIntoView({ behavior: "smooth" });
+      grid.innerHTML = RECENT_VIDEOS.map(v => `
+        <article class="rounded-2xl bg-card border border-white/10 hover:border-cyan/50 overflow-hidden flex flex-col justify-between transition-all group shadow-lg">
+          <div>
+            <button type="button" onclick="playSingleVideo('${v.videoId}', ${JSON.stringify(v.title).replace(/"/g, "&quot;")})" class="relative w-full aspect-video bg-slate-950 overflow-hidden block text-left">
+              <img src="${v.thumb}" alt="${v.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-bg/85 text-[10px] font-extrabold uppercase text-lime">Estreno</span>
+              <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-[22px]">play_arrow</span>
+              </span>
+            </button>
+            <div class="p-4">
+              <h3 class="font-bold text-sm text-white leading-snug group-hover:text-cyan transition-colors">${v.title}</h3>
+            </div>
+          </div>
+          <div class="px-4 pb-4 pt-2 border-t border-white/5 flex items-center justify-between text-xs">
+            <button type="button" onclick="playSingleVideo('${v.videoId}', ${JSON.stringify(v.title).replace(/"/g, "&quot;")})" class="font-extrabold uppercase text-cyan hover:underline">▶ Reproducir</button>
+            <a href="https://www.youtube.com/watch?v=${v.videoId}" target="_blank" rel="noopener noreferrer" class="font-bold text-slate-400 hover:text-orange">YouTube ↗</a>
+          </div>
+        </article>
+      `).join("");
     }
 
     function manualShuffle() {
-      if (ALL_VIDEOS.length > 0) {
-        ALL_VIDEOS = shuffleArray(ALL_VIDEOS);
-        playSingleVideo(0);
-        renderVideosGrid();
-      } else {
-        const randomPl = PLAYLIST_META[Math.floor(Math.random() * PLAYLIST_META.length)];
-        if (randomPl) playFullPlaylist(randomPl.id);
+      PLAYLISTS = shuffleArray(PLAYLISTS);
+      if (RECENT_VIDEOS.length > 0) {
+        RECENT_VIDEOS = shuffleArray(RECENT_VIDEOS);
+        renderRecentVideos();
       }
+      renderPlaylistsGrid();
+      playPlaylist(PLAYLISTS[0].id, false);
     }
 
     function startAutoRotate() {
       if (autoRotateTimer) clearInterval(autoRotateTimer);
       autoRotateEnabled = true;
-      document.getElementById("rotate-state-label").textContent = "AUTO ON";
-      document.getElementById("rotate-state-label").className = "font-display text-lg sm:text-xl font-bold text-lime";
+      const lbl = document.getElementById("rotate-state-label");
+      lbl.textContent = "AUTO ON";
+      lbl.className = "font-display text-lg sm:text-xl font-bold text-lime";
       autoRotateTimer = setInterval(() => {
-        if (!autoRotateEnabled || ALL_VIDEOS.length === 0) return;
-        ALL_VIDEOS = shuffleArray(ALL_VIDEOS);
-        playSingleVideo(0);
-        renderVideosGrid();
+        if (!autoRotateEnabled) return;
+        manualShuffle();
       }, ROTATE_INTERVAL_MS);
     }
 
@@ -716,9 +556,9 @@
       }
     }
 
-    document.getElementById("video-search").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderVideosGrid();
+    document.getElementById("playlist-search").addEventListener("input", (e) => {
+      playlistSearch = e.target.value;
+      renderPlaylistsGrid();
     });
 
     function handleNotifySubmit(e) {
@@ -732,18 +572,18 @@
     }
 
     (async function init() {
-      renderPlaylistsHub();
-      renderFilterButtons();
-      await loadAllYouTubeData();
-      renderPlaylistsHub();
-      renderFilterButtons();
-      renderVideosGrid();
+      PLAYLISTS = shuffleArray(PLAYLISTS);
+      renderPlaylistsGrid();
+      playPlaylist(PLAYLISTS[0].id, false);
 
-      if (ALL_VIDEOS.length > 0) {
-        playSingleVideo(0);
-      } else {
-        playFullPlaylist(GYMTECH_PLAYLISTS[0].id);
-      }
+      await Promise.allSettled([
+        hydratePlaylistsFromYouTube(),
+        fetchRecentChannelVideos()
+      ]);
+
+      renderPlaylistsGrid();
+      renderRecentVideos();
+      playPlaylist(PLAYLISTS[0].id, false);
       startAutoRotate();
     })();
   </script>
