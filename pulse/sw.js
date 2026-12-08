@@ -1,4 +1,4 @@
-const CACHE_NAME = "gymtech-pulse-v2.3.0";
+const CACHE_NAME = "gymtech-pulse-v2.4.0";
 const APP_SHELL = [
   "./",
   "./manifest.webmanifest",
