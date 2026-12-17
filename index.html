@@ -47,10 +47,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
 
   <link rel="stylesheet" href="/assets/tailwind.min.css" />
+  <link rel="stylesheet" href="/assets/scrollcraft.css" />
 
   <style>
-    /* Hallmark · built: gymtech25-ai.github.io · redesign: polish · genre: audio-tech */
+    /* Hallmark · built: gymtech25-ai.github.io · redesign: scroll-craft · genre: audio-tech */
     :root {
+      --sc-canvas: #060911;
+      --sc-surface: #0d121f;
+      --sc-ink: #f1f5f9;
+      --sc-ink-soft: #94a3b8;
+      --sc-accent: #00e5ff;
+      --sc-accent-ink: #060911;
       --gt-bg: #060911;
       --gt-header-bg: rgba(9, 12, 20, 0.92);
       --gt-surface: #0d121f;
@@ -67,6 +74,8 @@
       --gt-ink-light: #f1f5f9;
       --gt-shadow-player: 0 20px 50px rgba(6, 9, 17, 0.55);
       --gt-shadow-panel: 0 16px 40px rgba(6, 9, 17, 0.4);
+      --gt-spot-cyan: rgba(0, 229, 255, 0.11);
+      --gt-spot-amber: rgba(205, 72, 0, 0.04);
       --texture-opacity: 0.035;
     }
 
@@ -132,6 +141,44 @@
     }
     @media (min-width: 1200px) {
       .gt-playlists-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    /* ScrollCraft: Spotlight radial, Tilt 3D y Carril Pan */
+    [data-sc-spotlight] {
+      position: relative;
+    }
+    [data-sc-spotlight]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        620px circle at var(--sc-mx, 50%) var(--sc-my, 35%),
+        var(--gt-spot-cyan),
+        var(--gt-spot-amber) 40%,
+        transparent 70%
+      );
+      transition: opacity 250ms ease;
+    }
+    [data-sc-tilt] {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .gt-pan-rail {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 1.25rem;
+      width: max-content;
+      padding-right: 4vw;
+    }
+    .gt-pan-card {
+      width: 310px;
+      flex: 0 0 auto;
+    }
+    @media (min-width: 640px) {
+      .gt-pan-card { width: 370px; }
     }
 
     .gt-btn-yt {
@@ -547,17 +594,17 @@
     </div>
   </header>
 
-  <main class="w-full pt-16 sm:pt-20 bg-background min-h-[calc(100vh-80px)]">
-    <div class="flex flex-col w-full relative overflow-hidden bg-background text-on-surface">
+  <main class="w-full pt-16 sm:pt-20 min-h-[calc(100vh-80px)]">
+    <div class="flex flex-col w-full relative text-on-surface" style="overflow-x: clip;">
 
-      <!-- WebGL Shader Aura Optimizado -->
-      <div id="hero-shader-wrapper" class="absolute top-0 left-0 right-0 h-[780px] overflow-hidden pointer-events-none z-0">
-        <canvas id="shader-canvas-ANIMATION_6" aria-hidden="true" class="block w-full h-full opacity-40"></canvas>
+      <!-- WebGL Shader Aura Optimizado con Parallax -->
+      <div id="hero-shader-wrapper" data-sc-parallax="-0.85" class="absolute top-0 left-0 right-0 h-[820px] overflow-hidden pointer-events-none z-0">
+        <canvas id="shader-canvas-ANIMATION_6" aria-hidden="true" class="block w-full h-full opacity-45"></canvas>
         <div class="absolute inset-0 bg-gradient-to-b from-transparent via-background/70 to-background pointer-events-none"></div>
       </div>
 
       <!-- SECCIÓN 1: HERO ASIMÉTRICO + REPRODUCTOR REAL EN VIVO -->
-      <section id="reproductor" class="w-full px-margin-mobile lg:px-margin pt-space-md sm:pt-space-lg pb-space-xl relative z-10">
+      <section id="reproductor" data-sc-act="flow" data-sc-drift="#060911" data-sc-spotlight class="w-full px-margin-mobile lg:px-margin pt-space-md sm:pt-space-lg pb-space-xl relative z-10">
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter items-center">
 
           <!-- Columna Izquierda: Identidad + SEO + Telemetría (5 cols) -->
@@ -573,7 +620,7 @@
 
             <!-- Botones CTA principales -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-space-sm pt-space-xs">
-              <a class="gt-btn-primary flex items-center justify-center gap-space-xs px-space-lg py-3 font-label-lg text-[14px] font-bold rounded-lg transition-opacity duration-200" href="#playlists-section">
+              <a data-sc-magnet="0.24" data-sc-rise="0" class="gt-btn-primary flex items-center justify-center gap-space-xs px-space-lg py-3 font-label-lg text-[14px] font-bold rounded-lg transition-opacity duration-200" href="#playlists-section">
                 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">play_arrow</span>
                 <span>Explorar 10 Playlists</span>
               </a>
@@ -598,7 +645,7 @@
             <div class="grid grid-cols-3 gap-2 sm:gap-space-sm pt-space-xs">
               <div class="p-2.5 sm:p-space-sm rounded-lg bg-surface-container-low/90 border border-outline-variant/30 flex flex-col justify-between">
                 <div class="flex items-center justify-between">
-                  <span class="font-mono text-[18px] sm:text-headline-sm text-primary-container font-extrabold">10</span>
+                  <span data-sc-count="0 10" data-sc-count-ms="900" class="font-mono text-[18px] sm:text-headline-sm text-primary-container font-extrabold">10</span>
                   <span class="material-symbols-outlined text-primary-container/70 text-[16px] sm:text-[18px]">queue_music</span>
                 </div>
                 <span class="text-[11px] sm:text-xs font-medium text-on-surface-variant mt-1">Playlists</span>
@@ -606,7 +653,7 @@
 
               <div class="p-2.5 sm:p-space-sm rounded-lg bg-surface-container-low/90 border border-outline-variant/30 flex flex-col justify-between">
                 <div class="flex items-center justify-between">
-                  <span id="stat-recent-count" class="font-mono text-[18px] sm:text-headline-sm text-secondary-fixed-dim font-extrabold">346+</span>
+                  <span class="font-mono text-[18px] sm:text-headline-sm text-secondary-fixed-dim font-extrabold"><span id="stat-recent-count" data-sc-count="0 346" data-sc-count-ms="1300">346</span>+</span>
                   <span class="material-symbols-outlined text-secondary-container text-[16px] sm:text-[18px]">verified</span>
                 </div>
                 <span class="text-[11px] sm:text-xs font-medium text-on-surface-variant mt-1">Sesiones</span>
@@ -623,7 +670,7 @@
           </div>
 
           <!-- Columna Derecha: Reproductor HUD Oficial Conectado a YouTube (7 cols) -->
-          <div class="xl:col-span-7 w-full">
+          <div class="xl:col-span-7 w-full" data-sc-parallax="0.35">
             <div class="gt-player-frame relative w-full rounded-xl p-2.5 sm:p-space-md flex flex-col gap-space-sm overflow-hidden">
               <!-- Barra Superior de Consola -->
               <div class="flex items-center justify-between gap-2 border-b border-outline-variant/20 pb-space-xs px-1">
@@ -696,10 +743,10 @@
       </section>
 
       <!-- SECCIÓN 3: LAS 10 PLAYLISTS OFICIALES (PRE-RENDERIZADAS PARA GOOGLE SEO + HIDRATACIÓN EN VIVO) -->
-      <section id="playlists-section" class="w-full px-margin-mobile lg:px-margin py-space-xl flex flex-col gap-space-lg">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md border-b border-outline-variant/30 pb-space-md">
+      <section id="playlists-section" data-sc-act="flow" data-sc-drift="#080d1a" class="w-full px-margin-mobile lg:px-margin py-space-xl flex flex-col gap-space-lg">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md border-b border-outline-variant/30 pb-space-md" data-sc-in>
           <div class="flex flex-col gap-space-xs max-w-2xl">
-            <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg tracking-tight text-on-surface font-extrabold">
+            <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg tracking-tight text-on-surface font-extrabold" data-sc-kinetic="lines">
               Las 10 Playlists <span class="text-primary-container">Oficiales</span>
             </h2>
             <p class="font-body-md text-body-md text-on-surface-variant">
@@ -719,7 +766,7 @@
           </div>
         </div>
 
-        <div id="playlists-grid" class="gt-playlists-grid">
+        <div id="playlists-grid" data-sc-in data-sc-stagger="45" class="gt-playlists-grid">
           <!-- Render inicial estático indexable por Googlebot / LLMs (JS lo re-hidrata y mezcla en vivo) -->
           <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
             <div class="relative w-full aspect-video overflow-hidden bg-surface-container-high">
@@ -933,13 +980,16 @@
         </div>
       </section>
 
-      <!-- SECCIÓN 4: ÚLTIMOS ESTRENOS DEL CANAL (PRE-RENDERIZADOS + ACTUALIZACIÓN AUTOMÁTICA) -->
-      <section id="estrenos-section" class="w-full px-margin-mobile lg:px-margin py-space-xl bg-surface-container-lowest/60 border-t border-outline-variant/20">
-        <div class="flex flex-col gap-space-lg">
+      <!-- SECCIÓN 4: ÚLTIMOS ESTRENOS DEL CANAL (SCROLL VERTICAL -> CARRIL CINEMATOGRÁFICO PAN) -->
+      <section id="estrenos-section" data-sc-act="pan" data-sc-span="2.6" data-sc-drift="#0b1120" class="w-full bg-surface-container-lowest/70 border-t border-outline-variant/20">
+        <div data-sc-stage class="w-full min-h-screen flex flex-col justify-center gap-space-lg px-margin-mobile lg:px-margin py-space-xl overflow-hidden">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-sm">
-            <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg tracking-tight text-on-surface font-extrabold">
-              Últimos Estrenos en <span class="text-error">YouTube</span>
-            </h2>
+            <div class="flex flex-col gap-1">
+              <span class="text-xs font-mono text-primary-container font-semibold">Desliza para explorar los estrenos</span>
+              <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg tracking-tight text-on-surface font-extrabold" data-sc-kinetic="lines">
+                Últimos Estrenos en <span class="text-error">YouTube</span>
+              </h2>
+            </div>
 
             <a href="https://www.youtube.com/channel/UCr1RJJXvZZDCx088iD7UqaQ/videos" target="_blank" rel="noopener noreferrer" class="flex items-center gap-space-xs text-primary-fixed-dim hover:text-primary-container text-[13px] font-semibold transition-colors self-start sm:self-auto">
               <span>Ver todos los videos</span>
@@ -947,9 +997,9 @@
             </a>
           </div>
 
-          <div id="recent-videos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-gutter">
+          <div id="recent-videos-grid" data-sc-pan="0.06" class="gt-pan-rail">
             <!-- Render estático de respaldo para Googlebot & LLMs -->
-            <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
+            <article data-sc-tilt="5" class="gt-card gt-pan-card group relative flex flex-col rounded-xl overflow-hidden">
               <button type="button" onclick="playSingleVideo('_8CDkWuU0qE', 'TIKI TAKA · 136 BPM | Música Cardio & Gym Sin Pausa')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
                 <img src="https://i.ytimg.com/vi/_8CDkWuU0qE/hqdefault.jpg" alt="TIKI TAKA · 136 BPM | Música Cardio &amp; Gym Sin Pausa" loading="lazy" class="w-full h-full object-cover" />
                 <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
@@ -969,7 +1019,7 @@
               </div>
             </article>
 
-            <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
+            <article data-sc-tilt="5" class="gt-card gt-pan-card group relative flex flex-col rounded-xl overflow-hidden">
               <button type="button" onclick="playSingleVideo('tjuq5pRvQNk', 'FURIA DE TITÁN · 130 BPM | Entrenamiento Pesado')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
                 <img src="https://i.ytimg.com/vi/tjuq5pRvQNk/hqdefault.jpg" alt="FURIA DE TITÁN · 130 BPM | Entrenamiento Pesado" loading="lazy" class="w-full h-full object-cover" />
                 <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
@@ -989,7 +1039,7 @@
               </div>
             </article>
 
-            <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
+            <article data-sc-tilt="5" class="gt-card gt-pan-card group relative flex flex-col rounded-xl overflow-hidden">
               <button type="button" onclick="playSingleVideo('qwUIlm_LETo', 'PULSO DE TITÁN · 134 BPM | Música para Entrenar Pesado')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
                 <img src="https://i.ytimg.com/vi/qwUIlm_LETo/hqdefault.jpg" alt="PULSO DE TITÁN · 134 BPM | Música para Entrenar Pesado" loading="lazy" class="w-full h-full object-cover" />
                 <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
@@ -1009,7 +1059,7 @@
               </div>
             </article>
 
-            <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
+            <article data-sc-tilt="5" class="gt-card gt-pan-card group relative flex flex-col rounded-xl overflow-hidden">
               <button type="button" onclick="playSingleVideo('3lT3CeKqgPE', 'MODO TITÁN · 138 BPM | Música para Entrenar Pesado')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
                 <img src="https://i.ytimg.com/vi/3lT3CeKqgPE/hqdefault.jpg" alt="MODO TITÁN · 138 BPM | Música para Entrenar Pesado" loading="lazy" class="w-full h-full object-cover" />
                 <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
@@ -1029,7 +1079,7 @@
               </div>
             </article>
 
-            <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
+            <article data-sc-tilt="5" class="gt-card gt-pan-card group relative flex flex-col rounded-xl overflow-hidden">
               <button type="button" onclick="playSingleVideo('cfa3wtlANsk', 'VELOCIDAD PURA · 160 BPM | Música para Correr & Sprint')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
                 <img src="https://i.ytimg.com/vi/cfa3wtlANsk/hqdefault.jpg" alt="VELOCIDAD PURA · 160 BPM | Música para Correr &amp; Sprint" loading="lazy" class="w-full h-full object-cover" />
                 <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
@@ -1049,7 +1099,7 @@
               </div>
             </article>
 
-            <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
+            <article data-sc-tilt="5" class="gt-card gt-pan-card group relative flex flex-col rounded-xl overflow-hidden">
               <button type="button" onclick="playSingleVideo('TcqI71ymhjo', 'MODO BESTIA: NO ME DOBLO · 122 BPM Workout')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
                 <img src="https://i.ytimg.com/vi/TcqI71ymhjo/hqdefault.jpg" alt="MODO BESTIA: NO ME DOBLO · 122 BPM Workout" loading="lazy" class="w-full h-full object-cover" />
                 <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
@@ -1073,10 +1123,10 @@
       </section>
 
       <!-- SECCIÓN 4B: MATRIZ DE DISCIPLINAS Y BPM (OPTIMIZACIÓN SEMÁNTICA GOOGLE SEARCH & AEO) -->
-      <section id="disciplinas-section" class="w-full px-margin-mobile lg:px-margin py-space-xl border-t border-outline-variant/20">
-        <div class="flex flex-col gap-space-lg">
-          <div class="flex flex-col gap-space-xs max-w-3xl">
-            <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg tracking-tight text-on-surface font-extrabold">
+      <section id="disciplinas-section" data-sc-act="flow" data-sc-drift="#070c17" data-sc-spotlight class="w-full px-margin-mobile lg:px-margin py-space-xl border-t border-outline-variant/20">
+        <div class="flex flex-col gap-space-lg relative z-10">
+          <div class="flex flex-col gap-space-xs max-w-3xl" data-sc-in>
+            <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg tracking-tight text-on-surface font-extrabold" data-sc-kinetic="lines">
               Música Calibrada por <span class="text-tertiary-fixed">BPM y Objetivo</span>
             </h2>
             <p class="font-body-md text-body-md text-on-surface-variant">
@@ -1084,26 +1134,26 @@
             </p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-gutter">
-            <button type="button" onclick="playPlaylist('PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ', true)" class="gt-card text-left p-space-md rounded-xl flex flex-col gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-gutter" data-sc-in data-sc-stagger="65">
+            <button type="button" data-sc-tilt="7" onclick="playPlaylist('PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ', true)" class="gt-card text-left p-space-md rounded-xl flex flex-col gap-2">
               <span class="font-mono text-xs text-primary-container font-bold">136-160 BPM · Cardio &amp; HIIT</span>
               <h3 class="font-title-md text-title-md font-bold text-on-surface">Cardio Extremo &amp; Sprints</h3>
               <p class="text-xs text-on-surface-variant leading-relaxed">EDM, Dubstep y ritmos rápidos pensados para intervalos de alta intensidad, caminadora, elíptica y ciclismo indoor.</p>
             </button>
 
-            <button type="button" onclick="playPlaylist('PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq', true)" class="gt-card gt-card-amber text-left p-space-md rounded-xl flex flex-col gap-2">
+            <button type="button" data-sc-tilt="7" onclick="playPlaylist('PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq', true)" class="gt-card gt-card-amber text-left p-space-md rounded-xl flex flex-col gap-2">
               <span class="font-mono text-xs text-secondary-fixed font-bold">130-136 BPM · Baile &amp; Aeróbico</span>
               <h3 class="font-title-md text-title-md font-bold text-on-surface">Zumba Fitness &amp; Cardio Flow</h3>
               <p class="text-xs text-on-surface-variant leading-relaxed">Merengue fitness, ritmos latinos y cadencias bailables para clases grupales e instructores de acondicionamiento.</p>
             </button>
 
-            <button type="button" onclick="playPlaylist('PLgP3S4NezI3iC8SOfyUKocsX9EsyFD3oZ', true)" class="gt-card text-left p-space-md rounded-xl flex flex-col gap-2">
+            <button type="button" data-sc-tilt="7" onclick="playPlaylist('PLgP3S4NezI3iC8SOfyUKocsX9EsyFD3oZ', true)" class="gt-card text-left p-space-md rounded-xl flex flex-col gap-2">
               <span class="font-mono text-xs text-primary-container font-bold">130-142 BPM · Resistencia</span>
               <h3 class="font-title-md text-title-md font-bold text-on-surface">Hard Techno &amp; Phonk Gym</h3>
               <p class="text-xs text-on-surface-variant leading-relaxed">Bajos profundos y pulso industrial sostenido para mantener la concentración en sesiones largas de gimnasio.</p>
             </button>
 
-            <button type="button" onclick="playPlaylist('PLgP3S4NezI3jUqQuN6bDRtecntYabYj5s', true)" class="gt-card text-left p-space-md rounded-xl flex flex-col gap-2">
+            <button type="button" data-sc-tilt="7" onclick="playPlaylist('PLgP3S4NezI3jUqQuN6bDRtecntYabYj5s', true)" class="gt-card text-left p-space-md rounded-xl flex flex-col gap-2">
               <span class="font-mono text-xs text-tertiary-fixed font-bold">122-140 BPM · Fuerza Pesada</span>
               <h3 class="font-title-md text-title-md font-bold text-on-surface">Rock, Metal &amp; Rap Épico</h3>
               <p class="text-xs text-on-surface-variant leading-relaxed">Guitarras combativas y energía cruda para acompañar tus series pesadas de sentadilla, press de banca y peso muerto.</p>
@@ -1113,8 +1163,8 @@
       </section>
 
       <!-- SECCIÓN 4.5: APP OFICIAL GYMTECH PULSE (WEB PWA + ANDROID APK) -->
-      <section id="pulse-app-section" class="w-full px-margin-mobile lg:px-margin py-space-xl border-t border-outline-variant/20">
-        <div class="gt-panel-surface relative w-full rounded-2xl p-5 sm:p-space-lg md:p-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center overflow-hidden">
+      <section id="pulse-app-section" data-sc-act="flow" data-sc-drift="#060911" data-sc-spotlight class="w-full px-margin-mobile lg:px-margin py-space-xl border-t border-outline-variant/20">
+        <div class="gt-panel-surface relative z-10 w-full rounded-2xl p-5 sm:p-space-lg md:p-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center overflow-hidden">
           <div class="lg:col-span-8 flex flex-col gap-space-sm">
             <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-tertiary-fixed">
               <span class="material-symbols-outlined text-[16px]">bolt</span>
@@ -1169,7 +1219,7 @@
           </div>
 
           <div class="lg:col-span-4 flex justify-center">
-            <a href="pulse/" class="gt-card block w-full max-w-[300px] rounded-2xl overflow-hidden group">
+            <a href="pulse/" data-sc-reveal="up" data-sc-tilt="7" class="gt-card block w-full max-w-[300px] rounded-2xl overflow-hidden group">
               <div class="relative w-full h-[420px] overflow-hidden bg-surface-container-lowest">
                 <img src="pulse/images/pulse-app-preview.webp" alt="Interfaz oficial de GYMTECH Pulse App" loading="lazy" class="w-full h-full object-cover object-top" />
               </div>
@@ -1225,7 +1275,7 @@
             </h2>
           </div>
 
-          <div class="flex flex-col gap-space-sm" id="faq-accordion">
+          <div class="flex flex-col gap-space-sm" id="faq-accordion" data-sc-in data-sc-stagger="55">
             <div class="faq-item rounded-xl bg-surface-container-low/90 border border-outline-variant/30 overflow-hidden">
               <button class="faq-toggle w-full p-space-md text-left flex items-center justify-between gap-space-md" type="button">
                 <span class="font-title-md text-[16px] sm:text-title-md font-bold text-on-surface">
@@ -1597,7 +1647,7 @@
         const countLabel = pl.count ? ` · ${pl.count} pistas` : "";
 
         return `
-          <article class="${cardVariant} group relative flex flex-col rounded-xl overflow-hidden">
+          <article data-sc-tilt="6" class="${cardVariant} group relative flex flex-col rounded-xl overflow-hidden">
             <div class="relative w-full aspect-video overflow-hidden bg-surface-container-high">
               <button type="button" onclick="playPlaylist('${pl.id}', true)" class="w-full h-full block text-left">
                 ${pl.thumb
@@ -1644,7 +1694,7 @@
         const bpmLabel = bpmMatch ? `${bpmMatch[1]} BPM` : "GYMTECH";
 
         return `
-        <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
+        <article data-sc-tilt="5" class="gt-card gt-pan-card group relative flex flex-col rounded-xl overflow-hidden">
           <button type="button" onclick="playSingleVideo('${v.videoId}', ${jsTitle})" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
             <img src="${v.thumb}" alt="${safeTitle}" loading="lazy" class="w-full h-full object-cover" />
             <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity shadow-lg">
@@ -1820,7 +1870,12 @@
       renderRecentVideos();
       playPlaylist(PLAYLISTS[0].id, false);
       startAutoRotate();
+      if (window.ScrollCraft) window.ScrollCraft.mount(document.body);
     })();
+  </script>
+  <script src="/assets/scrollcraft.js"></script>
+  <script>
+    if (window.ScrollCraft) window.ScrollCraft.mount(document.body);
   </script>
 </body>
 </html>
