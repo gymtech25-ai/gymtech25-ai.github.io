@@ -49,11 +49,118 @@
   <link rel="stylesheet" href="/assets/tailwind.min.css" />
 
   <style>
+    /* Hallmark · built: gymtech25-ai.github.io · redesign: polish · genre: audio-tech */
+    :root {
+      --gt-bg: #060911;
+      --gt-header-bg: rgba(9, 12, 20, 0.92);
+      --gt-surface: #0d121f;
+      --gt-surface-raised: #141b2d;
+      --gt-border: rgba(148, 163, 184, 0.16);
+      --gt-border-cyan: rgba(0, 229, 255, 0.36);
+      --gt-border-amber: rgba(205, 72, 0, 0.42);
+      --gt-cyan: #00e5ff;
+      --gt-amber: #ff6a2b;
+      --gt-lime: #a3e635;
+      --gt-yt: #b91c1c;
+      --gt-yt-hover: #991b1b;
+      --gt-ink-dark: #060911;
+      --gt-ink-light: #f1f5f9;
+      --gt-shadow-player: 0 20px 50px rgba(6, 9, 17, 0.55);
+      --gt-shadow-panel: 0 16px 40px rgba(6, 9, 17, 0.4);
+      --texture-opacity: 0.035;
+    }
+
+    [hidden] { display: none !important; }
+
     @layer base {
-      html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: clip; }
-      body { overscroll-behavior: none; }
+      html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: clip; background-color: var(--gt-bg); }
+      body { overscroll-behavior: none; position: relative; }
     }
     ::-webkit-scrollbar { display: none; }
+
+    /* Textura sutil de consola/estudio (sin animación, dentro de presupuesto Hallmark) */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: var(--texture-opacity);
+      background-size: 200px 200px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    .gt-header {
+      background-color: var(--gt-header-bg);
+      border-bottom: 1px solid var(--gt-border);
+      backdrop-filter: blur(18px);
+    }
+
+    .gt-card {
+      background-color: var(--gt-surface);
+      border: 1px solid var(--gt-border);
+      transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+    .gt-card:hover {
+      background-color: var(--gt-surface-raised);
+      border-color: var(--gt-border-cyan);
+      transform: translateY(-2px);
+    }
+    .gt-card-amber:hover {
+      border-color: var(--gt-border-amber);
+    }
+
+    .gt-player-frame {
+      background-color: var(--gt-surface);
+      border: 1px solid var(--gt-border-cyan);
+      box-shadow: var(--gt-shadow-player);
+    }
+
+    .gt-panel-surface {
+      background-color: var(--gt-surface);
+      border: 1px solid var(--gt-border);
+      box-shadow: var(--gt-shadow-panel);
+    }
+
+    .gt-playlists-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .gt-playlists-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1200px) {
+      .gt-playlists-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    .gt-btn-yt {
+      background-color: var(--gt-yt);
+      color: var(--gt-ink-light);
+    }
+    .gt-btn-yt:hover {
+      background-color: var(--gt-yt-hover);
+    }
+
+    .gt-btn-primary {
+      background-color: var(--gt-cyan);
+      color: var(--gt-ink-dark);
+    }
+    .gt-btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--gt-cyan);
+      outline-offset: 2px;
+    }
+    button:active, a:active {
+      transform: translateY(1px);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
 
     @keyframes marquee {
       0% { transform: translate3d(0, 0, 0); }
@@ -62,7 +169,7 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marquee 26s linear infinite;
+      animation: marquee 28s linear infinite;
       will-change: transform;
     }
     .marquee-track:hover { animation-play-state: paused; }
@@ -79,6 +186,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .marquee-track, .eq-bar { animation: none !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 
@@ -375,20 +483,20 @@
 <body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
 
   <!-- HEADER RESPONSIVE -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-[#090c14]/92 backdrop-blur-2xl border-b border-primary-container/25 shadow-[0_4px_30px_rgba(0,229,255,0.12)]">
+  <header class="fixed top-0 inset-x-0 z-50 gt-header">
     <div class="h-16 sm:h-20 w-full px-3 sm:px-margin-mobile lg:px-margin flex items-center justify-between gap-2 sm:gap-gutter">
       <!-- Marca + Logo -->
-      <a href="#reproductor" class="flex items-center gap-2 sm:gap-space-md min-w-0 overflow-hidden">
-        <div class="relative group flex items-center justify-center shrink-0">
-          <div class="relative w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-surface-container-high/90 p-0.5 sm:p-1 border border-primary-container/60 shadow-[0_0_20px_rgba(0,229,255,0.4),0_0_12px_rgba(205,72,0,0.3)] transition-transform duration-300 group-hover:scale-105">
-            <img alt="GYMTECH Logo Oficial" class="w-full h-full object-cover rounded-lg" src="logo-gymtech.webp" />
+      <a href="#reproductor" class="flex items-center gap-2.5 sm:gap-space-md shrink-0">
+        <div class="relative flex items-center justify-center shrink-0">
+          <div class="relative w-9 h-9 sm:w-11 sm:h-11 rounded-lg bg-surface-container-high p-0.5 border border-outline-variant/40">
+            <img alt="GYMTECH Logo Oficial" class="w-full h-full object-cover rounded-md" src="logo-gymtech.webp" />
           </div>
         </div>
 
         <div class="flex flex-col min-w-0 overflow-hidden">
           <div class="flex items-center gap-1.5 sm:gap-space-sm">
             <span class="font-headline-sm text-[17px] sm:text-headline-sm italic font-extrabold tracking-tight text-on-surface uppercase truncate">
-              GYM<span class="text-primary-container drop-shadow-[0_0_10px_rgba(0,229,255,0.6)]">TECH</span>
+              GYM<span class="text-primary-container">TECH</span>
             </span>
             <div class="hidden sm:flex items-end gap-[3px] h-3.5 px-space-xs shrink-0" aria-hidden="true">
               <span class="eq-bar w-1 h-2.5 bg-primary-container rounded-[1px]"></span>
@@ -396,42 +504,42 @@
               <span class="eq-bar w-1 h-3 bg-tertiary-fixed rounded-[1px]" style="animation-delay:0.3s"></span>
             </div>
           </div>
-          <span class="hidden sm:inline-block w-fit px-1.5 py-0.5 bg-primary-container/10 border border-primary-container/30 text-primary-fixed-dim font-mono text-[10px] uppercase tracking-widest rounded-DEFAULT truncate">
-            WORKOUT MUSIC HUB
+          <span class="hidden sm:inline-block text-[11px] font-medium text-on-surface-variant truncate">
+            Workout Music Hub
           </span>
         </div>
       </a>
 
       <!-- Menú Desktop con ScrollSpy -->
-      <nav aria-label="Navegación principal" class="hidden xl:flex items-center gap-space-sm h-full">
-        <a class="px-space-md py-space-sm font-label-md text-label-md uppercase tracking-wider text-primary-fixed-dim bg-primary-container/15 border-b-2 border-primary-container transition-all duration-200" href="#reproductor">Reproductor</a>
-        <a class="px-space-md py-space-sm font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-all duration-200" href="#playlists-section">10 Playlists</a>
-        <a class="px-space-md py-space-sm font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-all duration-200" href="#estrenos-section">Estrenos</a>
-        <a class="px-space-md py-space-sm font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-all duration-200" href="#disciplinas-section">Disciplinas</a>
-        <a class="px-space-md py-space-sm font-label-md text-label-md uppercase tracking-wider text-tertiary-fixed hover:text-primary transition-all duration-200 flex items-center gap-1" href="#pulse-app-section"><span class="material-symbols-outlined text-[15px]">bolt</span>App Pulse</a>
-        <a class="px-space-md py-space-sm font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-all duration-200" href="#comunidad-section">Comunidad</a>
-        <a class="px-space-md py-space-sm font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-all duration-200" href="#faq-section">FAQ</a>
+      <nav aria-label="Navegación principal" class="hidden xl:flex items-center gap-1 h-full shrink-0">
+        <a class="px-2.5 py-2 font-label-md text-[13px] font-semibold text-primary-fixed-dim bg-primary-container/10 border-b-2 border-primary-container transition-colors duration-200 whitespace-nowrap" href="#reproductor">Reproductor</a>
+        <a class="px-2.5 py-2 font-label-md text-[13px] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200 whitespace-nowrap" href="#playlists-section">10 Playlists</a>
+        <a class="px-2.5 py-2 font-label-md text-[13px] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200 whitespace-nowrap" href="#estrenos-section">Estrenos</a>
+        <a class="px-2.5 py-2 font-label-md text-[13px] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200 whitespace-nowrap" href="#disciplinas-section">Disciplinas</a>
+        <a class="px-2.5 py-2 font-label-md text-[13px] font-medium text-tertiary-fixed hover:text-primary transition-colors duration-200 flex items-center gap-1 whitespace-nowrap" href="#pulse-app-section"><span class="material-symbols-outlined text-[15px]">bolt</span>App Pulse</a>
+        <a class="px-2.5 py-2 font-label-md text-[13px] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200 whitespace-nowrap" href="#comunidad-section">Comunidad</a>
+        <a class="px-2.5 py-2 font-label-md text-[13px] font-medium text-on-surface-variant hover:text-primary transition-colors duration-200 whitespace-nowrap" href="#faq-section">FAQ</a>
       </nav>
 
       <!-- Acciones Derecha -->
       <div class="flex items-center gap-1.5 sm:gap-space-sm shrink-0">
-        <div class="hidden lg:flex items-center gap-space-xs px-2.5 py-1 rounded-DEFAULT bg-surface-container-high/80 border border-primary-container/30 shadow-[0_0_10px_rgba(0,229,255,0.15)]">
-          <span class="w-2 h-2 rounded-full bg-tertiary-fixed animate-pulse"></span>
-          <span class="font-mono text-label-sm uppercase tracking-widest text-on-surface-variant">
-            <span class="text-tertiary-fixed font-bold">CANAL ACTIVO</span> · 10 LISTAS
+        <div class="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-md bg-surface-container-high/80 border border-outline-variant/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>
+          <span class="text-[11px] font-medium text-on-surface-variant">
+            <span class="text-tertiary-fixed font-semibold">Canal activo</span> · <span class="font-mono">10</span> listas
           </span>
         </div>
 
-        <a href="en/" hreflang="en" lang="en" title="Switch to English edition" class="flex items-center justify-center px-2 sm:px-2.5 py-2 bg-surface-container-low/90 border border-outline-variant/50 hover:border-primary-container text-on-surface-variant hover:text-primary-fixed font-mono text-[11px] font-bold uppercase tracking-wider rounded-lg transition-all duration-200">
+        <a href="en/" hreflang="en" lang="en" title="Switch to English edition" class="flex items-center justify-center px-2.5 py-2 bg-surface-container-low border border-outline-variant/40 hover:border-primary-container text-on-surface-variant hover:text-primary-fixed font-mono text-[11px] font-bold rounded-lg transition-colors duration-200">
           EN
         </a>
 
-        <button onclick="manualShuffle()" class="flex items-center justify-center gap-space-xs px-2.5 sm:px-space-md py-2 bg-surface-container-low/90 border border-primary-container text-primary-fixed font-label-md text-label-md uppercase tracking-wider rounded-lg shadow-[0_0_14px_rgba(0,229,255,0.2)] hover:bg-primary-container hover:text-on-primary-container transition-all duration-200" type="button" title="Mezclar playlist aleatoria">
+        <button onclick="manualShuffle()" class="flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 bg-surface-container-low border border-primary-container/60 text-primary-fixed font-label-md text-[13px] font-semibold rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200" type="button" title="Mezclar playlist aleatoria">
           <span class="material-symbols-outlined text-[18px]">shuffle</span>
           <span class="hidden sm:inline">Aleatorio</span>
         </button>
 
-        <a href="https://www.youtube.com/channel/UCr1RJJXvZZDCx088iD7UqaQ?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 sm:gap-space-xs px-2.5 sm:px-space-md py-2 bg-[#ff0000] text-white font-label-md text-[11px] sm:text-label-md uppercase tracking-wider rounded-lg shadow-[0_0_20px_rgba(255,0,0,0.5)] hover:bg-[#cc0000] transition-all duration-200 whitespace-nowrap">
+        <a href="https://www.youtube.com/channel/UCr1RJJXvZZDCx088iD7UqaQ?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="gt-btn-yt flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 font-label-md text-[12px] sm:text-[13px] font-bold rounded-lg transition-colors duration-200 whitespace-nowrap">
           <span class="material-symbols-outlined text-[16px] sm:text-[18px]" style="font-variation-settings:'FILL' 1;">play_arrow</span>
           <span>Suscribirme</span>
         </a>
@@ -443,155 +551,116 @@
     <div class="flex flex-col w-full relative overflow-hidden bg-background text-on-surface">
 
       <!-- WebGL Shader Aura Optimizado -->
-      <div id="hero-shader-wrapper" class="absolute top-0 left-0 right-0 h-[860px] overflow-hidden pointer-events-none z-0">
-        <canvas id="shader-canvas-ANIMATION_6" class="block w-full h-full opacity-45"></canvas>
-        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-background/65 to-background pointer-events-none"></div>
+      <div id="hero-shader-wrapper" class="absolute top-0 left-0 right-0 h-[780px] overflow-hidden pointer-events-none z-0">
+        <canvas id="shader-canvas-ANIMATION_6" aria-hidden="true" class="block w-full h-full opacity-40"></canvas>
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-background/70 to-background pointer-events-none"></div>
       </div>
 
-      <!-- Luces Ambientales -->
-      <div class="absolute -top-40 left-1/4 w-[500px] h-[500px] bg-primary-container/10 rounded-full blur-[140px] pointer-events-none z-0"></div>
-      <div class="absolute top-[600px] -right-32 w-[600px] h-[600px] bg-secondary-container/15 rounded-full blur-[160px] pointer-events-none z-0"></div>
-
       <!-- SECCIÓN 1: HERO ASIMÉTRICO + REPRODUCTOR REAL EN VIVO -->
-      <section id="reproductor" class="w-full px-margin-mobile lg:px-margin pt-space-md sm:pt-space-lg pb-space-2xl relative z-10">
+      <section id="reproductor" class="w-full px-margin-mobile lg:px-margin pt-space-md sm:pt-space-lg pb-space-xl relative z-10">
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter items-center">
 
           <!-- Columna Izquierda: Identidad + SEO + Telemetría (5 cols) -->
           <div class="xl:col-span-5 flex flex-col space-y-space-md">
-            <div class="inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full bg-surface-container-high/90 border border-primary-container/50 shadow-[0_0_20px_rgba(0,229,255,0.3)] backdrop-blur-xl max-w-full">
-              <div class="w-6 h-6 rounded-md overflow-hidden shrink-0">
-                <img alt="Emblema GYMTECH" class="w-full h-full object-cover" src="logo-gymtech.webp" />
-              </div>
-              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] sm:text-label-sm text-primary-fixed-dim uppercase tracking-wider">
-                <span class="text-secondary-fixed-dim font-bold">GYMTECH OFICIAL</span>
-                <span class="hidden sm:inline text-outline-variant">·</span>
-                <span>10 PLAYLISTS EN VIVO</span>
-              </div>
-            </div>
-
-            <h1 class="font-display-hero text-[34px] leading-[38px] sm:text-[44px] sm:leading-[48px] lg:text-display-hero uppercase tracking-tighter text-on-surface">
+            <h1 class="font-display-hero text-[34px] leading-[38px] sm:text-[44px] sm:leading-[48px] lg:text-display-hero tracking-tight text-on-surface">
               Música para Entrenar <br />
-              <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-container via-secondary-fixed-dim to-tertiary-fixed">
-                sin Límites
-              </span>
+              <span class="text-primary-container">sin Límites</span>
             </h1>
 
-            <p class="font-body-lg text-[15px] sm:text-body-lg text-on-surface-variant max-w-xl">
-              Portal oficial de <strong>GYMTECH</strong>: sesiones continuas de alta energía para <strong>Cardio &amp; HIIT</strong>, <strong>Zumba Fitness</strong>, <strong>Hard Techno &amp; Phonk</strong>, <strong>Entrenamiento Pesado</strong> y <strong>GYMTECH Podcast</strong>, calibradas entre <strong>122 y 160 BPM</strong>.
+            <p class="font-body-lg text-[15px] sm:text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+              Sesiones continuas de <strong>Cardio y HIIT</strong>, <strong>Zumba Fitness</strong>, <strong>Hard Techno</strong> y <strong>Entrenamiento Pesado</strong> calibradas entre <span class="text-on-surface font-semibold">122 y 160 BPM</span> a <span class="text-on-surface font-semibold">-14 LUFS</span>.
             </p>
 
-            <div class="flex flex-wrap gap-2 pt-0.5">
-              <span class="px-2.5 py-1 rounded bg-surface-container-lowest/90 border border-primary-container/30 text-primary-fixed-dim font-mono text-[10px] sm:text-[11px] tracking-wider flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-ping"></span>
-                CARDIO · HIIT · ZUMBA · PESAS
-              </span>
-              <span class="px-2.5 py-1 rounded bg-surface-container-lowest/90 border border-secondary-container/40 text-secondary-fixed-dim font-mono text-[10px] sm:text-[11px] tracking-wider flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-[13px] text-secondary">vital_signs</span>
-                122 – 160 BPM · -14 LUFS
-              </span>
-            </div>
-
-            <!-- Botones CTA adaptados a móvil -->
+            <!-- Botones CTA principales -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-space-sm pt-space-xs">
-              <a class="flex items-center justify-center gap-space-xs px-space-lg py-3 bg-gradient-to-r from-primary-container to-surface-tint text-surface-dim font-label-lg text-[13px] sm:text-label-lg uppercase tracking-wider rounded-lg shadow-[0_0_24px_rgba(0,229,255,0.4)] hover:brightness-110 transition-all duration-300" href="#playlists-section">
+              <a class="gt-btn-primary flex items-center justify-center gap-space-xs px-space-lg py-3 font-label-lg text-[14px] font-bold rounded-lg transition-opacity duration-200" href="#playlists-section">
                 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">play_arrow</span>
                 <span>Explorar 10 Playlists</span>
               </a>
-              <button onclick="manualShuffle()" class="flex items-center justify-center gap-space-xs px-space-lg py-3 bg-surface-container-high/80 border border-secondary-container/60 text-secondary-fixed-dim font-label-lg text-[13px] sm:text-label-lg uppercase tracking-wider rounded-lg shadow-[0_0_18px_rgba(205,72,0,0.25)] hover:bg-secondary-container hover:text-on-secondary-container transition-all duration-300" type="button">
+              <button onclick="manualShuffle()" class="flex items-center justify-center gap-space-xs px-space-lg py-3 bg-surface-container-high border border-secondary-container/60 text-secondary-fixed-dim font-label-lg text-[14px] font-semibold rounded-lg hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200" type="button">
                 <span class="material-symbols-outlined text-[20px]">shuffle</span>
                 <span>Mix Aleatorio</span>
               </button>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <a href="pulse/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-tertiary-fixed/15 border border-tertiary-fixed/50 text-tertiary-fixed font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-tertiary-fixed/25 transition-all">
-                <span class="material-symbols-outlined text-[15px]">bolt</span>
-                <span>Abrir App Pulse (Web / iPhone)</span>
+            <div class="flex flex-wrap items-center gap-4 text-[13px] font-medium">
+              <a href="pulse/" class="inline-flex items-center gap-1.5 text-tertiary-fixed hover:underline transition-colors">
+                <span class="material-symbols-outlined text-[16px]">bolt</span>
+                <span>App Pulse (Web / iPhone)</span>
               </a>
-              <a href="https://github.com/gymtech25-ai/gymtech-pulse-releases/releases/latest/download/gymtech-pulse.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high/80 border border-primary-container/40 text-primary-fixed-dim font-mono text-[11px] font-bold uppercase tracking-wider hover:border-primary-container transition-all">
-                <span class="material-symbols-outlined text-[15px]">android</span>
+              <a href="https://github.com/gymtech25-ai/gymtech-pulse-releases/releases/latest/download/gymtech-pulse.apk" class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary-fixed transition-colors">
+                <span class="material-symbols-outlined text-[16px]">android</span>
                 <span>APK Android Gratis</span>
               </a>
             </div>
 
             <!-- Telemetría HUD -->
-            <div class="grid grid-cols-3 gap-2 sm:gap-space-sm pt-space-sm">
-              <div class="p-2.5 sm:p-space-sm rounded-lg bg-surface-container-low/80 border border-outline-variant/30 flex flex-col justify-between">
+            <div class="grid grid-cols-3 gap-2 sm:gap-space-sm pt-space-xs">
+              <div class="p-2.5 sm:p-space-sm rounded-lg bg-surface-container-low/90 border border-outline-variant/30 flex flex-col justify-between">
                 <div class="flex items-center justify-between">
-                  <span class="font-headline-sm text-[18px] sm:text-headline-sm text-primary-container font-extrabold">10</span>
-                  <span class="material-symbols-outlined text-primary-container/60 text-[16px] sm:text-[18px]">queue_music</span>
+                  <span class="font-mono text-[18px] sm:text-headline-sm text-primary-container font-extrabold">10</span>
+                  <span class="material-symbols-outlined text-primary-container/70 text-[16px] sm:text-[18px]">queue_music</span>
                 </div>
-                <span class="font-label-sm text-[10px] sm:text-label-sm uppercase tracking-wider text-on-surface-variant mt-1">Playlists</span>
+                <span class="text-[11px] sm:text-xs font-medium text-on-surface-variant mt-1">Playlists</span>
               </div>
 
-              <div class="p-2.5 sm:p-space-sm rounded-lg bg-surface-container-low/80 border border-outline-variant/30 flex flex-col justify-between">
+              <div class="p-2.5 sm:p-space-sm rounded-lg bg-surface-container-low/90 border border-outline-variant/30 flex flex-col justify-between">
                 <div class="flex items-center justify-between">
-                  <span id="stat-recent-count" class="font-headline-sm text-[18px] sm:text-headline-sm text-secondary-fixed-dim font-extrabold">346+</span>
+                  <span id="stat-recent-count" class="font-mono text-[18px] sm:text-headline-sm text-secondary-fixed-dim font-extrabold">346+</span>
                   <span class="material-symbols-outlined text-secondary-container text-[16px] sm:text-[18px]">verified</span>
                 </div>
-                <span class="font-label-sm text-[10px] sm:text-label-sm uppercase tracking-wider text-on-surface-variant mt-1">Sesiones</span>
+                <span class="text-[11px] sm:text-xs font-medium text-on-surface-variant mt-1">Sesiones</span>
               </div>
 
-              <button type="button" onclick="toggleAutoRotate()" class="p-2.5 sm:p-space-sm rounded-lg bg-surface-container-low/80 border border-outline-variant/30 hover:border-tertiary-fixed/50 flex flex-col justify-between text-left transition-colors">
+              <button type="button" onclick="toggleAutoRotate()" class="p-2.5 sm:p-space-sm rounded-lg bg-surface-container-low/90 border border-outline-variant/30 hover:border-tertiary-fixed/50 flex flex-col justify-between text-left transition-colors">
                 <div class="flex items-center justify-between w-full">
-                  <span id="rotate-state-label" class="font-headline-sm text-[14px] sm:text-[18px] text-tertiary-fixed font-extrabold">AUTO ON</span>
+                  <span id="rotate-state-label" class="font-mono text-[14px] sm:text-[17px] text-tertiary-fixed font-extrabold">AUTO ON</span>
                   <span class="material-symbols-outlined text-tertiary-fixed text-[16px] sm:text-[18px]">autorenew</span>
                 </div>
-                <span class="font-label-sm text-[10px] sm:text-label-sm uppercase tracking-wider text-on-surface-variant mt-1">Rotación 3m</span>
+                <span class="text-[11px] sm:text-xs font-medium text-on-surface-variant mt-1">Rotación 3m</span>
               </button>
             </div>
           </div>
 
           <!-- Columna Derecha: Reproductor HUD Oficial Conectado a YouTube (7 cols) -->
           <div class="xl:col-span-7 w-full">
-            <div class="relative rounded-xl p-[1px] bg-gradient-to-br from-primary-container/60 via-outline-variant/30 to-secondary-container/60 shadow-[0_0_40px_rgba(0,229,255,0.22),0_0_20px_rgba(205,72,0,0.18)]">
-              <div class="relative w-full rounded-xl bg-surface-container-lowest/95 backdrop-blur-2xl p-2.5 sm:p-space-md flex flex-col gap-space-sm overflow-hidden">
-                <!-- Retículas HUD -->
-                <div class="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-primary-container pointer-events-none"></div>
-                <div class="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-primary-container pointer-events-none"></div>
-                <div class="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-secondary-container pointer-events-none"></div>
-                <div class="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-secondary-container pointer-events-none"></div>
-
-                <!-- Barra Superior HUD -->
-                <div class="flex items-center justify-between gap-2 border-b border-outline-variant/20 pb-space-xs px-1">
-                  <div class="flex items-center gap-1.5 sm:gap-space-xs min-w-0">
-                    <span class="flex h-2.5 w-2.5 relative shrink-0">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-error"></span>
-                    </span>
-                    <span id="player-cat" class="font-label-sm text-[10px] sm:text-label-sm uppercase font-extrabold tracking-widest text-error shrink-0">PLAYLIST ACTIVA</span>
-                    <span class="text-outline-variant">|</span>
-                    <h2 id="player-title" class="font-mono text-[11px] sm:text-label-sm text-primary-fixed-dim uppercase tracking-wider truncate">Cardio Extremo &amp; HIIT: EDM y Dubstep Explosivo ⚡</h2>
-                  </div>
-
-                  <a id="player-yt-link" href="https://www.youtube.com/playlist?list=PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/40 hover:border-error text-error font-label-sm text-[10px] sm:text-label-sm uppercase tracking-wider shrink-0 transition-colors">
-                    <span class="material-symbols-outlined text-[14px]">smart_display</span>
-                    <span>YouTube ↗</span>
-                  </a>
+            <div class="gt-player-frame relative w-full rounded-xl p-2.5 sm:p-space-md flex flex-col gap-space-sm overflow-hidden">
+              <!-- Barra Superior de Consola -->
+              <div class="flex items-center justify-between gap-2 border-b border-outline-variant/20 pb-space-xs px-1">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="inline-flex rounded-full h-2 w-2 bg-error shrink-0"></span>
+                  <span id="player-cat" class="text-[11px] font-bold text-error shrink-0">Playlist activa</span>
+                  <span class="text-outline-variant">|</span>
+                  <h2 id="player-title" class="text-[12px] sm:text-[13px] font-semibold text-primary-fixed-dim truncate">Cardio Extremo &amp; HIIT: EDM y Dubstep Explosivo</h2>
                 </div>
 
-                <!-- Iframe Real de YouTube (16:9) -->
-                <div class="relative w-full aspect-video rounded-lg overflow-hidden border border-outline-variant/30 bg-black">
-                  <iframe
-                    id="main-yt-iframe"
-                    class="w-full h-full"
-                    src="https://www.youtube-nocookie.com/embed/videoseries?list=PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ"
-                    title="Reproductor Oficial GYMTECH"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen
-                  ></iframe>
-                </div>
+                <a id="player-yt-link" href="https://www.youtube.com/playlist?list=PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant/40 hover:border-error text-error text-[11px] font-semibold shrink-0 transition-colors">
+                  <span class="material-symbols-outlined text-[14px]">smart_display</span>
+                  <span>YouTube ↗</span>
+                </a>
+              </div>
 
-                <!-- Barra Inferior HUD -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 px-1">
-                  <p id="player-desc" class="text-xs text-on-surface-variant leading-relaxed">
-                    Reproducción continua sin pausas. Usa el botón de lista en la esquina superior derecha del video para saltar entre pistas.
-                  </p>
-                  <button onclick="manualShuffle()" type="button" class="flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded bg-surface-container-high border border-primary-container/40 hover:bg-primary-container hover:text-surface-dim text-primary-fixed font-label-sm uppercase tracking-wider transition-all shrink-0 w-full sm:w-auto">
-                    <span class="material-symbols-outlined text-[16px]">shuffle</span>
-                    <span>Siguiente Aleatorio</span>
-                  </button>
-                </div>
+              <!-- Iframe Real de YouTube (16:9) -->
+              <div class="relative w-full aspect-video rounded-lg overflow-hidden border border-outline-variant/30 bg-black">
+                <iframe
+                  id="main-yt-iframe"
+                  class="w-full h-full"
+                  src="https://www.youtube-nocookie.com/embed/videoseries?list=PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ"
+                  title="Reproductor Oficial GYMTECH"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+
+              <!-- Barra Inferior de Consola -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 px-1">
+                <p id="player-desc" class="text-xs text-on-surface-variant leading-relaxed">
+                  Reproducción continua sin pausas. Usa el botón de lista en la esquina superior derecha del video para saltar entre pistas.
+                </p>
+                <button onclick="manualShuffle()" type="button" class="flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-lg bg-surface-container-high border border-primary-container/40 hover:bg-primary-container hover:text-surface-dim text-primary-fixed text-xs font-semibold transition-colors shrink-0 w-full sm:w-auto whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[16px]">shuffle</span>
+                  <span>Siguiente Mix</span>
+                </button>
               </div>
             </div>
           </div>
@@ -600,41 +669,37 @@
       </section>
 
       <!-- SECCIÓN 2: MARQUEE INFINITO DE ENERGÍA -->
-      <section aria-hidden="true" class="w-full border-y border-primary-container/20 bg-surface-container-lowest/90 py-space-sm overflow-hidden select-none shadow-[0_0_20px_rgba(0,229,255,0.06)]">
-        <div class="marquee-track gap-space-xl items-center text-label-md font-label-md uppercase tracking-widest text-on-surface">
-          <span class="flex items-center gap-space-xs"><span class="text-primary-container font-extrabold">⚡</span> CARDIO &amp; HIIT · 136–160 BPM</span>
-          <span class="text-outline-variant">///</span>
-          <span class="flex items-center gap-space-xs"><span class="text-secondary-fixed font-extrabold">⚡</span> ZUMBA FITNESS · 130–136 BPM</span>
-          <span class="text-outline-variant">///</span>
-          <span class="flex items-center gap-space-xs"><span class="text-primary-container font-extrabold">⚡</span> HARD TECHNO &amp; PHONK · 134–142 BPM</span>
-          <span class="text-outline-variant">///</span>
-          <span class="flex items-center gap-space-xs"><span class="text-tertiary-fixed font-extrabold">⚡</span> ROCK &amp; FUERZA EXTREMA · 122–140 BPM</span>
-          <span class="text-outline-variant">///</span>
-          <span class="flex items-center gap-space-xs"><span class="text-primary-fixed-dim font-extrabold">⚡</span> GYMTECH PODCAST &amp; ACADEMY · ENTRENAMIENTO INTELIGENTE</span>
-          <span class="text-outline-variant pr-space-xl">///</span>
+      <section aria-hidden="true" class="w-full border-y border-outline-variant/20 bg-surface-container-lowest/90 py-space-sm overflow-hidden select-none">
+        <div class="marquee-track gap-space-xl items-center text-[12px] font-semibold text-on-surface-variant">
+          <span class="flex items-center gap-2"><span class="text-primary-container font-mono">136-160 BPM</span> Cardio &amp; HIIT</span>
+          <span class="text-outline-variant">/</span>
+          <span class="flex items-center gap-2"><span class="text-secondary-fixed font-mono">130-136 BPM</span> Zumba Fitness</span>
+          <span class="text-outline-variant">/</span>
+          <span class="flex items-center gap-2"><span class="text-primary-container font-mono">134-142 BPM</span> Hard Techno &amp; Phonk</span>
+          <span class="text-outline-variant">/</span>
+          <span class="flex items-center gap-2"><span class="text-tertiary-fixed font-mono">122-140 BPM</span> Rock &amp; Fuerza Extrema</span>
+          <span class="text-outline-variant">/</span>
+          <span class="flex items-center gap-2"><span class="text-primary-fixed-dim font-mono">-14 LUFS</span> GYMTECH Podcast &amp; Academy</span>
+          <span class="text-outline-variant pr-space-xl">/</span>
 
-          <span class="flex items-center gap-space-xs"><span class="text-primary-container font-extrabold">⚡</span> CARDIO &amp; HIIT · 136–160 BPM</span>
-          <span class="text-outline-variant">///</span>
-          <span class="flex items-center gap-space-xs"><span class="text-secondary-fixed font-extrabold">⚡</span> ZUMBA FITNESS · 130–136 BPM</span>
-          <span class="text-outline-variant">///</span>
-          <span class="flex items-center gap-space-xs"><span class="text-primary-container font-extrabold">⚡</span> HARD TECHNO &amp; PHONK · 134–142 BPM</span>
-          <span class="text-outline-variant">///</span>
-          <span class="flex items-center gap-space-xs"><span class="text-tertiary-fixed font-extrabold">⚡</span> ROCK &amp; FUERZA EXTREMA · 122–140 BPM</span>
-          <span class="text-outline-variant">///</span>
-          <span class="flex items-center gap-space-xs"><span class="text-primary-fixed-dim font-extrabold">⚡</span> GYMTECH PODCAST &amp; ACADEMY · ENTRENAMIENTO INTELIGENTE</span>
-          <span class="text-outline-variant pr-space-xl">///</span>
+          <span class="flex items-center gap-2"><span class="text-primary-container font-mono">136-160 BPM</span> Cardio &amp; HIIT</span>
+          <span class="text-outline-variant">/</span>
+          <span class="flex items-center gap-2"><span class="text-secondary-fixed font-mono">130-136 BPM</span> Zumba Fitness</span>
+          <span class="text-outline-variant">/</span>
+          <span class="flex items-center gap-2"><span class="text-primary-container font-mono">134-142 BPM</span> Hard Techno &amp; Phonk</span>
+          <span class="text-outline-variant">/</span>
+          <span class="flex items-center gap-2"><span class="text-tertiary-fixed font-mono">122-140 BPM</span> Rock &amp; Fuerza Extrema</span>
+          <span class="text-outline-variant">/</span>
+          <span class="flex items-center gap-2"><span class="text-primary-fixed-dim font-mono">-14 LUFS</span> GYMTECH Podcast &amp; Academy</span>
+          <span class="text-outline-variant pr-space-xl">/</span>
         </div>
       </section>
 
       <!-- SECCIÓN 3: LAS 10 PLAYLISTS OFICIALES (PRE-RENDERIZADAS PARA GOOGLE SEO + HIDRATACIÓN EN VIVO) -->
-      <section id="playlists-section" class="w-full px-margin-mobile lg:px-margin py-space-2xl flex flex-col gap-space-lg">
+      <section id="playlists-section" class="w-full px-margin-mobile lg:px-margin py-space-xl flex flex-col gap-space-lg">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md border-b border-outline-variant/30 pb-space-md">
           <div class="flex flex-col gap-space-xs max-w-2xl">
-            <div class="inline-flex items-center gap-2 self-start px-2.5 py-0.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-sm text-label-sm uppercase tracking-widest">
-              <span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
-              REPRODUCCIÓN CONTINUA
-            </div>
-            <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg uppercase tracking-tight text-on-surface font-extrabold">
+            <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg tracking-tight text-on-surface font-extrabold">
               Las 10 Playlists <span class="text-primary-container">Oficiales</span>
             </h2>
             <p class="font-body-md text-body-md text-on-surface-variant">
@@ -645,212 +710,222 @@
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-space-sm w-full lg:w-auto">
             <div class="relative w-full sm:w-[290px]">
               <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
-              <input id="playlist-search" type="search" placeholder="Filtrar playlist (Zumba, Techno, Rock...)" aria-label="Filtrar playlists" class="w-full bg-surface-container-low border border-outline-variant/40 rounded-lg pl-10 pr-4 py-2 text-on-surface text-body-md placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" />
+              <input id="playlist-search" type="search" placeholder="Filtrar playlist (Zumba, Techno, Rock...)" aria-label="Filtrar playlists" class="w-full bg-surface-container-low border border-outline-variant/40 rounded-lg pl-10 pr-4 py-2 text-on-surface text-body-md placeholder:text-outline focus:outline-none focus:border-primary-container transition-colors" />
             </div>
-            <button onclick="manualShuffle()" type="button" class="flex items-center justify-center gap-space-xs px-space-md py-2 bg-surface-container-high border border-primary-container/40 text-primary-fixed font-label-md text-label-md uppercase tracking-wider rounded-lg hover:bg-primary-container hover:text-surface-dim transition-all shadow-[0_0_12px_rgba(0,229,255,0.15)]">
+            <button onclick="manualShuffle()" type="button" class="flex items-center justify-center gap-space-xs px-space-md py-2 bg-surface-container-high border border-primary-container/50 text-primary-fixed text-[13px] font-semibold rounded-lg hover:bg-primary-container hover:text-surface-dim transition-colors whitespace-nowrap">
               <span class="material-symbols-outlined text-[18px]">shuffle</span>
               <span>Mezclar Todo</span>
             </button>
           </div>
         </div>
 
-        <div id="playlists-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-gutter">
+        <div id="playlists-grid" class="gt-playlists-grid">
           <!-- Render inicial estático indexable por Googlebot / LLMs (JS lo re-hidrata y mezcla en vivo) -->
-          <article class="group relative flex flex-col rounded-xl bg-surface-container-low/80 border border-outline-variant/30 hover:border-primary-container/60 hover:shadow-[0_0_24px_rgba(0,229,255,0.2)] transition-all duration-300 overflow-hidden">
+          <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
             <div class="relative w-full aspect-video overflow-hidden bg-surface-container-high">
               <button type="button" onclick="playPlaylist('PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ', true)" class="w-full h-full block text-left">
-                <img src="https://i.ytimg.com/vi/mVk3UrLCl3w/hqdefault.jpg" alt="Cardio Extremo &amp; HIIT: EDM y Dubstep Explosivo ⚡" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-dim/85 backdrop-blur border border-primary-container/40 font-mono text-label-sm text-primary-container font-bold">#01 · 81</span>
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-primary-container text-surface-dim font-mono text-label-sm font-extrabold">PLAYLIST</span>
+                <img src="https://i.ytimg.com/vi/mVk3UrLCl3w/hqdefault.jpg" alt="Cardio Extremo &amp; HIIT: EDM y Dubstep Explosivo" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute inset-0 m-auto w-11 h-11 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
             </div>
-            <div class="p-space-sm flex flex-col justify-between flex-1 gap-space-xs">
-              <h3 class="font-title-md text-[15px] leading-snug text-on-surface font-extrabold group-hover:text-primary-container transition-colors line-clamp-2">
-                <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ', true)">Cardio Extremo &amp; HIIT: EDM y Dubstep Explosivo ⚡</a>
-              </h3>
-              <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 mt-2">
-                <button type="button" onclick="playPlaylist('PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ', true)" class="font-label-sm text-label-sm text-primary-fixed-dim font-bold uppercase tracking-wider hover:underline">▶ Reproducir Lista</button>
+            <div class="p-3.5 flex flex-col justify-between flex-1 gap-2">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-semibold text-primary-fixed-dim">#01 · 81 pistas</span>
+                <h3 class="font-title-md text-[14px] leading-snug text-on-surface font-bold group-hover:text-primary-container transition-colors line-clamp-2">
+                  <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ', true)">Cardio Extremo &amp; HIIT: EDM y Dubstep Explosivo</a>
+                </h3>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+                <button type="button" onclick="playPlaylist('PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ', true)" class="text-xs text-primary-fixed-dim font-semibold hover:underline">Reproducir</button>
                 <a class="text-on-surface-variant hover:text-error transition-colors" href="https://www.youtube.com/playlist?list=PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ" rel="noopener noreferrer" target="_blank" title="Abrir en YouTube"><span class="material-symbols-outlined text-[18px]">smart_display</span></a>
               </div>
             </div>
           </article>
 
-          <article class="group relative flex flex-col rounded-xl bg-surface-container-low/80 border border-outline-variant/30 hover:border-secondary-container/60 hover:shadow-[0_0_24px_rgba(205,72,0,0.2)] transition-all duration-300 overflow-hidden">
+          <article class="gt-card gt-card-amber group relative flex flex-col rounded-xl overflow-hidden">
             <div class="relative w-full aspect-video overflow-hidden bg-surface-container-high">
               <button type="button" onclick="playPlaylist('PLgP3S4NezI3iC8SOfyUKocsX9EsyFD3oZ', true)" class="w-full h-full block text-left">
-                <img src="https://i.ytimg.com/vi/qwUIlm_LETo/hqdefault.jpg" alt="Hard Techno &amp; Phonk: Resistencia de Alto Nivel 🔥" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-dim/85 backdrop-blur border border-primary-container/40 font-mono text-label-sm text-primary-container font-bold">#02 · 62</span>
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-mono text-label-sm font-extrabold">PLAYLIST</span>
+                <img src="https://i.ytimg.com/vi/qwUIlm_LETo/hqdefault.jpg" alt="Hard Techno &amp; Phonk: Resistencia de Alto Nivel" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute inset-0 m-auto w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
             </div>
-            <div class="p-space-sm flex flex-col justify-between flex-1 gap-space-xs">
-              <h3 class="font-title-md text-[15px] leading-snug text-on-surface font-extrabold group-hover:text-primary-container transition-colors line-clamp-2">
-                <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3iC8SOfyUKocsX9EsyFD3oZ" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3iC8SOfyUKocsX9EsyFD3oZ', true)">Hard Techno &amp; Phonk: Resistencia de Alto Nivel 🔥</a>
-              </h3>
-              <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 mt-2">
-                <button type="button" onclick="playPlaylist('PLgP3S4NezI3iC8SOfyUKocsX9EsyFD3oZ', true)" class="font-label-sm text-label-sm text-secondary-fixed font-bold uppercase tracking-wider hover:underline">▶ Reproducir Lista</button>
+            <div class="p-3.5 flex flex-col justify-between flex-1 gap-2">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-semibold text-secondary-fixed">#02 · 62 pistas</span>
+                <h3 class="font-title-md text-[14px] leading-snug text-on-surface font-bold group-hover:text-primary-container transition-colors line-clamp-2">
+                  <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3iC8SOfyUKocsX9EsyFD3oZ" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3iC8SOfyUKocsX9EsyFD3oZ', true)">Hard Techno &amp; Phonk: Resistencia de Alto Nivel</a>
+                </h3>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+                <button type="button" onclick="playPlaylist('PLgP3S4NezI3iC8SOfyUKocsX9EsyFD3oZ', true)" class="text-xs text-secondary-fixed font-semibold hover:underline">Reproducir</button>
                 <a class="text-on-surface-variant hover:text-error transition-colors" href="https://www.youtube.com/playlist?list=PLgP3S4NezI3iC8SOfyUKocsX9EsyFD3oZ" rel="noopener noreferrer" target="_blank" title="Abrir en YouTube"><span class="material-symbols-outlined text-[18px]">smart_display</span></a>
               </div>
             </div>
           </article>
 
-          <article class="group relative flex flex-col rounded-xl bg-surface-container-low/80 border border-outline-variant/30 hover:border-primary-container/60 hover:shadow-[0_0_24px_rgba(0,229,255,0.2)] transition-all duration-300 overflow-hidden">
+          <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
             <div class="relative w-full aspect-video overflow-hidden bg-surface-container-high">
               <button type="button" onclick="playPlaylist('PLgP3S4NezI3jUqQuN6bDRtecntYabYj5s', true)" class="w-full h-full block text-left">
-                <img src="https://i.ytimg.com/vi/tjuq5pRvQNk/hqdefault.jpg" alt="Rock &amp; Metal Combativo: Superando el Fallo Muscular 🎸" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-dim/85 backdrop-blur border border-primary-container/40 font-mono text-label-sm text-primary-container font-bold">#03 · 60</span>
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-primary-container text-surface-dim font-mono text-label-sm font-extrabold">PLAYLIST</span>
+                <img src="https://i.ytimg.com/vi/tjuq5pRvQNk/hqdefault.jpg" alt="Rock &amp; Metal Combativo: Superando el Fallo Muscular" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute inset-0 m-auto w-11 h-11 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
             </div>
-            <div class="p-space-sm flex flex-col justify-between flex-1 gap-space-xs">
-              <h3 class="font-title-md text-[15px] leading-snug text-on-surface font-extrabold group-hover:text-primary-container transition-colors line-clamp-2">
-                <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3jUqQuN6bDRtecntYabYj5s" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3jUqQuN6bDRtecntYabYj5s', true)">Rock &amp; Metal Combativo: Superando el Fallo Muscular 🎸</a>
-              </h3>
-              <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 mt-2">
-                <button type="button" onclick="playPlaylist('PLgP3S4NezI3jUqQuN6bDRtecntYabYj5s', true)" class="font-label-sm text-label-sm text-primary-fixed-dim font-bold uppercase tracking-wider hover:underline">▶ Reproducir Lista</button>
+            <div class="p-3.5 flex flex-col justify-between flex-1 gap-2">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-semibold text-primary-fixed-dim">#03 · 60 pistas</span>
+                <h3 class="font-title-md text-[14px] leading-snug text-on-surface font-bold group-hover:text-primary-container transition-colors line-clamp-2">
+                  <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3jUqQuN6bDRtecntYabYj5s" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3jUqQuN6bDRtecntYabYj5s', true)">Rock &amp; Metal Combativo: Superando el Fallo Muscular</a>
+                </h3>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+                <button type="button" onclick="playPlaylist('PLgP3S4NezI3jUqQuN6bDRtecntYabYj5s', true)" class="text-xs text-primary-fixed-dim font-semibold hover:underline">Reproducir</button>
                 <a class="text-on-surface-variant hover:text-error transition-colors" href="https://www.youtube.com/playlist?list=PLgP3S4NezI3jUqQuN6bDRtecntYabYj5s" rel="noopener noreferrer" target="_blank" title="Abrir en YouTube"><span class="material-symbols-outlined text-[18px]">smart_display</span></a>
               </div>
             </div>
           </article>
 
-          <article class="group relative flex flex-col rounded-xl bg-surface-container-low/80 border border-outline-variant/30 hover:border-secondary-container/60 hover:shadow-[0_0_24px_rgba(205,72,0,0.2)] transition-all duration-300 overflow-hidden">
+          <article class="gt-card gt-card-amber group relative flex flex-col rounded-xl overflow-hidden">
             <div class="relative w-full aspect-video overflow-hidden bg-surface-container-high">
               <button type="button" onclick="playPlaylist('PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq', true)" class="w-full h-full block text-left">
-                <img src="https://i.ytimg.com/vi/5xAMyOdjpbQ/hqdefault.jpg" alt="Zumba &amp; Cardio Flow: Rutinas de Ritmo Dinámico 💃" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-dim/85 backdrop-blur border border-primary-container/40 font-mono text-label-sm text-primary-container font-bold">#04 · 57</span>
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-mono text-label-sm font-extrabold">PLAYLIST</span>
+                <img src="https://i.ytimg.com/vi/5xAMyOdjpbQ/hqdefault.jpg" alt="Zumba &amp; Cardio Flow: Rutinas de Ritmo Dinámico" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute inset-0 m-auto w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
             </div>
-            <div class="p-space-sm flex flex-col justify-between flex-1 gap-space-xs">
-              <h3 class="font-title-md text-[15px] leading-snug text-on-surface font-extrabold group-hover:text-primary-container transition-colors line-clamp-2">
-                <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq', true)">Zumba &amp; Cardio Flow: Rutinas de Ritmo Dinámico 💃</a>
-              </h3>
-              <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 mt-2">
-                <button type="button" onclick="playPlaylist('PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq', true)" class="font-label-sm text-label-sm text-secondary-fixed font-bold uppercase tracking-wider hover:underline">▶ Reproducir Lista</button>
+            <div class="p-3.5 flex flex-col justify-between flex-1 gap-2">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-semibold text-secondary-fixed">#04 · 57 pistas</span>
+                <h3 class="font-title-md text-[14px] leading-snug text-on-surface font-bold group-hover:text-primary-container transition-colors line-clamp-2">
+                  <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq', true)">Zumba &amp; Cardio Flow: Rutinas de Ritmo Dinámico</a>
+                </h3>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+                <button type="button" onclick="playPlaylist('PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq', true)" class="text-xs text-secondary-fixed font-semibold hover:underline">Reproducir</button>
                 <a class="text-on-surface-variant hover:text-error transition-colors" href="https://www.youtube.com/playlist?list=PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq" rel="noopener noreferrer" target="_blank" title="Abrir en YouTube"><span class="material-symbols-outlined text-[18px]">smart_display</span></a>
               </div>
             </div>
           </article>
 
-          <article class="group relative flex flex-col rounded-xl bg-surface-container-low/80 border border-outline-variant/30 hover:border-primary-container/60 hover:shadow-[0_0_24px_rgba(0,229,255,0.2)] transition-all duration-300 overflow-hidden">
+          <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
             <div class="relative w-full aspect-video overflow-hidden bg-surface-container-high">
               <button type="button" onclick="playPlaylist('PLgP3S4NezI3iHGeUgcTxSAQY9tQ0A05i8', true)" class="w-full h-full block text-left">
-                <img src="https://i.ytimg.com/vi/3lT3CeKqgPE/hqdefault.jpg" alt="Entrenamiento de Fuerza Extrema: Modo Máquina 🦍" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-dim/85 backdrop-blur border border-primary-container/40 font-mono text-label-sm text-primary-container font-bold">#05 · 32</span>
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-primary-container text-surface-dim font-mono text-label-sm font-extrabold">PLAYLIST</span>
+                <img src="https://i.ytimg.com/vi/3lT3CeKqgPE/hqdefault.jpg" alt="Entrenamiento de Fuerza Extrema: Modo Máquina" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute inset-0 m-auto w-11 h-11 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
             </div>
-            <div class="p-space-sm flex flex-col justify-between flex-1 gap-space-xs">
-              <h3 class="font-title-md text-[15px] leading-snug text-on-surface font-extrabold group-hover:text-primary-container transition-colors line-clamp-2">
-                <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3iHGeUgcTxSAQY9tQ0A05i8" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3iHGeUgcTxSAQY9tQ0A05i8', true)">Entrenamiento de Fuerza Extrema: Modo Máquina 🦍</a>
-              </h3>
-              <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 mt-2">
-                <button type="button" onclick="playPlaylist('PLgP3S4NezI3iHGeUgcTxSAQY9tQ0A05i8', true)" class="font-label-sm text-label-sm text-primary-fixed-dim font-bold uppercase tracking-wider hover:underline">▶ Reproducir Lista</button>
+            <div class="p-3.5 flex flex-col justify-between flex-1 gap-2">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-semibold text-primary-fixed-dim">#05 · 32 pistas</span>
+                <h3 class="font-title-md text-[14px] leading-snug text-on-surface font-bold group-hover:text-primary-container transition-colors line-clamp-2">
+                  <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3iHGeUgcTxSAQY9tQ0A05i8" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3iHGeUgcTxSAQY9tQ0A05i8', true)">Entrenamiento de Fuerza Extrema: Modo Máquina</a>
+                </h3>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+                <button type="button" onclick="playPlaylist('PLgP3S4NezI3iHGeUgcTxSAQY9tQ0A05i8', true)" class="text-xs text-primary-fixed-dim font-semibold hover:underline">Reproducir</button>
                 <a class="text-on-surface-variant hover:text-error transition-colors" href="https://www.youtube.com/playlist?list=PLgP3S4NezI3iHGeUgcTxSAQY9tQ0A05i8" rel="noopener noreferrer" target="_blank" title="Abrir en YouTube"><span class="material-symbols-outlined text-[18px]">smart_display</span></a>
               </div>
             </div>
           </article>
 
-          <article class="group relative flex flex-col rounded-xl bg-surface-container-low/80 border border-outline-variant/30 hover:border-secondary-container/60 hover:shadow-[0_0_24px_rgba(205,72,0,0.2)] transition-all duration-300 overflow-hidden">
+          <article class="gt-card gt-card-amber group relative flex flex-col rounded-xl overflow-hidden">
             <div class="relative w-full aspect-video overflow-hidden bg-surface-container-high">
               <button type="button" onclick="playPlaylist('PLgP3S4NezI3iqPuAxdqWFlSjzipfl3Jfu', true)" class="w-full h-full block text-left">
-                <img src="https://i.ytimg.com/vi/h1Iinva6iGk/hqdefault.jpg" alt="Actitud de Hierro: Mentalidad y Disciplina Gym 💪" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-dim/85 backdrop-blur border border-primary-container/40 font-mono text-label-sm text-primary-container font-bold">#06 · 24</span>
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-mono text-label-sm font-extrabold">PLAYLIST</span>
+                <img src="https://i.ytimg.com/vi/h1Iinva6iGk/hqdefault.jpg" alt="Actitud de Hierro: Mentalidad y Disciplina Gym" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute inset-0 m-auto w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
             </div>
-            <div class="p-space-sm flex flex-col justify-between flex-1 gap-space-xs">
-              <h3 class="font-title-md text-[15px] leading-snug text-on-surface font-extrabold group-hover:text-primary-container transition-colors line-clamp-2">
-                <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3iqPuAxdqWFlSjzipfl3Jfu" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3iqPuAxdqWFlSjzipfl3Jfu', true)">Actitud de Hierro: Mentalidad y Disciplina Gym 💪</a>
-              </h3>
-              <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 mt-2">
-                <button type="button" onclick="playPlaylist('PLgP3S4NezI3iqPuAxdqWFlSjzipfl3Jfu', true)" class="font-label-sm text-label-sm text-secondary-fixed font-bold uppercase tracking-wider hover:underline">▶ Reproducir Lista</button>
+            <div class="p-3.5 flex flex-col justify-between flex-1 gap-2">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-semibold text-secondary-fixed">#06 · 24 pistas</span>
+                <h3 class="font-title-md text-[14px] leading-snug text-on-surface font-bold group-hover:text-primary-container transition-colors line-clamp-2">
+                  <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3iqPuAxdqWFlSjzipfl3Jfu" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3iqPuAxdqWFlSjzipfl3Jfu', true)">Actitud de Hierro: Mentalidad y Disciplina Gym</a>
+                </h3>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+                <button type="button" onclick="playPlaylist('PLgP3S4NezI3iqPuAxdqWFlSjzipfl3Jfu', true)" class="text-xs text-secondary-fixed font-semibold hover:underline">Reproducir</button>
                 <a class="text-on-surface-variant hover:text-error transition-colors" href="https://www.youtube.com/playlist?list=PLgP3S4NezI3iqPuAxdqWFlSjzipfl3Jfu" rel="noopener noreferrer" target="_blank" title="Abrir en YouTube"><span class="material-symbols-outlined text-[18px]">smart_display</span></a>
               </div>
             </div>
           </article>
 
-          <article class="group relative flex flex-col rounded-xl bg-surface-container-low/80 border border-outline-variant/30 hover:border-primary-container/60 hover:shadow-[0_0_24px_rgba(0,229,255,0.2)] transition-all duration-300 overflow-hidden">
+          <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
             <div class="relative w-full aspect-video overflow-hidden bg-surface-container-high">
               <button type="button" onclick="playPlaylist('PLgP3S4NezI3gmqAq3DoIQdtpU0lqKNtCG', true)" class="w-full h-full block text-left">
-                <img src="https://i.ytimg.com/vi/clWPPFMJnIo/hqdefault.jpg" alt="Enfoque Mental Absoluto: Rap Épico y Flow Cinemático 🧠" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-dim/85 backdrop-blur border border-primary-container/40 font-mono text-label-sm text-primary-container font-bold">#07 · 12</span>
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-primary-container text-surface-dim font-mono text-label-sm font-extrabold">PLAYLIST</span>
+                <img src="https://i.ytimg.com/vi/clWPPFMJnIo/hqdefault.jpg" alt="Enfoque Mental Absoluto: Rap Épico y Flow Cinemático" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute inset-0 m-auto w-11 h-11 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
             </div>
-            <div class="p-space-sm flex flex-col justify-between flex-1 gap-space-xs">
-              <h3 class="font-title-md text-[15px] leading-snug text-on-surface font-extrabold group-hover:text-primary-container transition-colors line-clamp-2">
-                <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3gmqAq3DoIQdtpU0lqKNtCG" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3gmqAq3DoIQdtpU0lqKNtCG', true)">Enfoque Mental Absoluto: Rap Épico y Flow Cinemático 🧠</a>
-              </h3>
-              <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 mt-2">
-                <button type="button" onclick="playPlaylist('PLgP3S4NezI3gmqAq3DoIQdtpU0lqKNtCG', true)" class="font-label-sm text-label-sm text-primary-fixed-dim font-bold uppercase tracking-wider hover:underline">▶ Reproducir Lista</button>
+            <div class="p-3.5 flex flex-col justify-between flex-1 gap-2">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-semibold text-primary-fixed-dim">#07 · 12 pistas</span>
+                <h3 class="font-title-md text-[14px] leading-snug text-on-surface font-bold group-hover:text-primary-container transition-colors line-clamp-2">
+                  <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3gmqAq3DoIQdtpU0lqKNtCG" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3gmqAq3DoIQdtpU0lqKNtCG', true)">Enfoque Mental Absoluto: Rap Épico y Flow Cinemático</a>
+                </h3>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+                <button type="button" onclick="playPlaylist('PLgP3S4NezI3gmqAq3DoIQdtpU0lqKNtCG', true)" class="text-xs text-primary-fixed-dim font-semibold hover:underline">Reproducir</button>
                 <a class="text-on-surface-variant hover:text-error transition-colors" href="https://www.youtube.com/playlist?list=PLgP3S4NezI3gmqAq3DoIQdtpU0lqKNtCG" rel="noopener noreferrer" target="_blank" title="Abrir en YouTube"><span class="material-symbols-outlined text-[18px]">smart_display</span></a>
               </div>
             </div>
           </article>
 
-          <article class="group relative flex flex-col rounded-xl bg-surface-container-low/80 border border-outline-variant/30 hover:border-secondary-container/60 hover:shadow-[0_0_24px_rgba(205,72,0,0.2)] transition-all duration-300 overflow-hidden">
+          <article class="gt-card gt-card-amber group relative flex flex-col rounded-xl overflow-hidden">
             <div class="relative w-full aspect-video overflow-hidden bg-surface-container-high">
               <button type="button" onclick="playPlaylist('PLgP3S4NezI3glitCluDKSrmJoLLhlSBWH', true)" class="w-full h-full block text-left">
-                <img src="https://i.ytimg.com/vi/FxtuISD7y9M/hqdefault.jpg" alt="GYMTECH Report: El Poder del Sonido en el Gym 🎧" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-dim/85 backdrop-blur border border-primary-container/40 font-mono text-label-sm text-primary-container font-bold">#08 · 9</span>
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-mono text-label-sm font-extrabold">PLAYLIST</span>
+                <img src="https://i.ytimg.com/vi/FxtuISD7y9M/hqdefault.jpg" alt="GYMTECH Report: El Poder del Sonido en el Gym" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute inset-0 m-auto w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
             </div>
-            <div class="p-space-sm flex flex-col justify-between flex-1 gap-space-xs">
-              <h3 class="font-title-md text-[15px] leading-snug text-on-surface font-extrabold group-hover:text-primary-container transition-colors line-clamp-2">
-                <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3glitCluDKSrmJoLLhlSBWH" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3glitCluDKSrmJoLLhlSBWH', true)">GYMTECH Report: El Poder del Sonido en el Gym 🎧</a>
-              </h3>
-              <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 mt-2">
-                <button type="button" onclick="playPlaylist('PLgP3S4NezI3glitCluDKSrmJoLLhlSBWH', true)" class="font-label-sm text-label-sm text-secondary-fixed font-bold uppercase tracking-wider hover:underline">▶ Reproducir Lista</button>
+            <div class="p-3.5 flex flex-col justify-between flex-1 gap-2">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-semibold text-secondary-fixed">#08 · 9 episodios</span>
+                <h3 class="font-title-md text-[14px] leading-snug text-on-surface font-bold group-hover:text-primary-container transition-colors line-clamp-2">
+                  <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3glitCluDKSrmJoLLhlSBWH" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3glitCluDKSrmJoLLhlSBWH', true)">GYMTECH Report: El Poder del Sonido en el Gym</a>
+                </h3>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+                <button type="button" onclick="playPlaylist('PLgP3S4NezI3glitCluDKSrmJoLLhlSBWH', true)" class="text-xs text-secondary-fixed font-semibold hover:underline">Reproducir</button>
                 <a class="text-on-surface-variant hover:text-error transition-colors" href="https://www.youtube.com/playlist?list=PLgP3S4NezI3glitCluDKSrmJoLLhlSBWH" rel="noopener noreferrer" target="_blank" title="Abrir en YouTube"><span class="material-symbols-outlined text-[18px]">smart_display</span></a>
               </div>
             </div>
           </article>
 
-          <article class="group relative flex flex-col rounded-xl bg-surface-container-low/80 border border-outline-variant/30 hover:border-primary-container/60 hover:shadow-[0_0_24px_rgba(0,229,255,0.2)] transition-all duration-300 overflow-hidden">
+          <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
             <div class="relative w-full aspect-video overflow-hidden bg-surface-container-high">
               <button type="button" onclick="playPlaylist('PLgP3S4NezI3jtOENJdgGjgo1AFNW7mf9p', true)" class="w-full h-full block text-left">
-                <img src="https://i.ytimg.com/vi/Y0FDeDySKc4/hqdefault.jpg" alt="GYMTECH Academy: Ciencia del Entrenamiento 🧬" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-dim/85 backdrop-blur border border-primary-container/40 font-mono text-label-sm text-primary-container font-bold">#09 · 7</span>
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-primary-container text-surface-dim font-mono text-label-sm font-extrabold">PLAYLIST</span>
+                <img src="https://i.ytimg.com/vi/Y0FDeDySKc4/hqdefault.jpg" alt="GYMTECH Academy: Ciencia del Entrenamiento" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute inset-0 m-auto w-11 h-11 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
             </div>
-            <div class="p-space-sm flex flex-col justify-between flex-1 gap-space-xs">
-              <h3 class="font-title-md text-[15px] leading-snug text-on-surface font-extrabold group-hover:text-primary-container transition-colors line-clamp-2">
-                <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3jtOENJdgGjgo1AFNW7mf9p" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3jtOENJdgGjgo1AFNW7mf9p', true)">GYMTECH Academy: Ciencia del Entrenamiento 🧬</a>
-              </h3>
-              <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 mt-2">
-                <button type="button" onclick="playPlaylist('PLgP3S4NezI3jtOENJdgGjgo1AFNW7mf9p', true)" class="font-label-sm text-label-sm text-primary-fixed-dim font-bold uppercase tracking-wider hover:underline">▶ Reproducir Lista</button>
+            <div class="p-3.5 flex flex-col justify-between flex-1 gap-2">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-semibold text-primary-fixed-dim">#09 · 7 episodios</span>
+                <h3 class="font-title-md text-[14px] leading-snug text-on-surface font-bold group-hover:text-primary-container transition-colors line-clamp-2">
+                  <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3jtOENJdgGjgo1AFNW7mf9p" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3jtOENJdgGjgo1AFNW7mf9p', true)">GYMTECH Academy: Ciencia del Entrenamiento</a>
+                </h3>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+                <button type="button" onclick="playPlaylist('PLgP3S4NezI3jtOENJdgGjgo1AFNW7mf9p', true)" class="text-xs text-primary-fixed-dim font-semibold hover:underline">Reproducir</button>
                 <a class="text-on-surface-variant hover:text-error transition-colors" href="https://www.youtube.com/playlist?list=PLgP3S4NezI3jtOENJdgGjgo1AFNW7mf9p" rel="noopener noreferrer" target="_blank" title="Abrir en YouTube"><span class="material-symbols-outlined text-[18px]">smart_display</span></a>
               </div>
             </div>
           </article>
 
-          <article class="group relative flex flex-col rounded-xl bg-surface-container-low/80 border border-outline-variant/30 hover:border-secondary-container/60 hover:shadow-[0_0_24px_rgba(205,72,0,0.2)] transition-all duration-300 overflow-hidden">
+          <article class="gt-card gt-card-amber group relative flex flex-col rounded-xl overflow-hidden">
             <div class="relative w-full aspect-video overflow-hidden bg-surface-container-high">
               <button type="button" onclick="playPlaylist('PLgP3S4NezI3j-tmm_5W1nv6O_oF5C8EAi', true)" class="w-full h-full block text-left">
-                <img src="https://i.ytimg.com/vi/atOFxWQJxy8/hqdefault.jpg" alt="GYMTECH Podcast: Entrenamiento Inteligente 🎙️" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-dim/85 backdrop-blur border border-primary-container/40 font-mono text-label-sm text-primary-container font-bold">#10 · 2</span>
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-mono text-label-sm font-extrabold">PLAYLIST</span>
+                <img src="https://i.ytimg.com/vi/atOFxWQJxy8/hqdefault.jpg" alt="GYMTECH Podcast: Entrenamiento Inteligente" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute inset-0 m-auto w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
             </div>
-            <div class="p-space-sm flex flex-col justify-between flex-1 gap-space-xs">
-              <h3 class="font-title-md text-[15px] leading-snug text-on-surface font-extrabold group-hover:text-primary-container transition-colors line-clamp-2">
-                <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3j-tmm_5W1nv6O_oF5C8EAi" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3j-tmm_5W1nv6O_oF5C8EAi', true)">GYMTECH Podcast: Entrenamiento Inteligente 🎙️</a>
-              </h3>
-              <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 mt-2">
-                <button type="button" onclick="playPlaylist('PLgP3S4NezI3j-tmm_5W1nv6O_oF5C8EAi', true)" class="font-label-sm text-label-sm text-secondary-fixed font-bold uppercase tracking-wider hover:underline">▶ Reproducir Lista</button>
+            <div class="p-3.5 flex flex-col justify-between flex-1 gap-2">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-semibold text-secondary-fixed">#10 · 2 episodios</span>
+                <h3 class="font-title-md text-[14px] leading-snug text-on-surface font-bold group-hover:text-primary-container transition-colors line-clamp-2">
+                  <a href="https://www.youtube.com/playlist?list=PLgP3S4NezI3j-tmm_5W1nv6O_oF5C8EAi" onclick="event.preventDefault(); playPlaylist('PLgP3S4NezI3j-tmm_5W1nv6O_oF5C8EAi', true)">GYMTECH Podcast: Entrenamiento Inteligente</a>
+                </h3>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+                <button type="button" onclick="playPlaylist('PLgP3S4NezI3j-tmm_5W1nv6O_oF5C8EAi', true)" class="text-xs text-secondary-fixed font-semibold hover:underline">Reproducir</button>
                 <a class="text-on-surface-variant hover:text-error transition-colors" href="https://www.youtube.com/playlist?list=PLgP3S4NezI3j-tmm_5W1nv6O_oF5C8EAi" rel="noopener noreferrer" target="_blank" title="Abrir en YouTube"><span class="material-symbols-outlined text-[18px]">smart_display</span></a>
               </div>
             </div>
@@ -859,20 +934,14 @@
       </section>
 
       <!-- SECCIÓN 4: ÚLTIMOS ESTRENOS DEL CANAL (PRE-RENDERIZADOS + ACTUALIZACIÓN AUTOMÁTICA) -->
-      <section id="estrenos-section" class="w-full px-margin-mobile lg:px-margin py-space-2xl bg-surface-container-lowest/60 border-t border-outline-variant/20">
+      <section id="estrenos-section" class="w-full px-margin-mobile lg:px-margin py-space-xl bg-surface-container-lowest/60 border-t border-outline-variant/20">
         <div class="flex flex-col gap-space-lg">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-sm">
-            <div class="flex flex-col gap-space-xs">
-              <div class="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full bg-secondary-container/20 border border-secondary-container/40 text-secondary-fixed-dim font-label-sm text-label-sm uppercase tracking-widest">
-                <span class="material-symbols-outlined text-[14px]">videocam</span>
-                FEED AUTOMÁTICO DEL CANAL
-              </div>
-              <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg uppercase tracking-tight text-on-surface font-extrabold">
-                Últimos Estrenos en <span class="text-error">YouTube</span>
-              </h2>
-            </div>
+            <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg tracking-tight text-on-surface font-extrabold">
+              Últimos Estrenos en <span class="text-error">YouTube</span>
+            </h2>
 
-            <a href="https://www.youtube.com/channel/UCr1RJJXvZZDCx088iD7UqaQ/videos" target="_blank" rel="noopener noreferrer" class="flex items-center gap-space-xs text-primary-fixed-dim hover:text-primary-container font-label-md text-label-md uppercase tracking-wider transition-colors self-start sm:self-auto">
+            <a href="https://www.youtube.com/channel/UCr1RJJXvZZDCx088iD7UqaQ/videos" target="_blank" rel="noopener noreferrer" class="flex items-center gap-space-xs text-primary-fixed-dim hover:text-primary-container text-[13px] font-semibold transition-colors self-start sm:self-auto">
               <span>Ver todos los videos</span>
               <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
             </a>
@@ -880,116 +949,122 @@
 
           <div id="recent-videos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-gutter">
             <!-- Render estático de respaldo para Googlebot & LLMs -->
-            <article class="group relative flex flex-col rounded-xl bg-surface-container-low border border-outline-variant/30 hover:border-primary-container/70 shadow-lg hover:shadow-[0_0_30px_rgba(0,229,255,0.2)] transition-all duration-300 overflow-hidden">
-              <button type="button" onclick="playSingleVideo('_8CDkWuU0qE', 'TIKI TAKA ⚡ 136 BPM | Música Cardio &amp; Gym Sin Pausa')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
-                <img src="https://i.ytimg.com/vi/_8CDkWuU0qE/hqdefault.jpg" alt="TIKI TAKA ⚡ 136 BPM | Música Cardio &amp; Gym Sin Pausa" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-error text-white font-label-sm text-label-sm font-extrabold uppercase tracking-wider flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>ESTRENO #1</div>
-                <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
+            <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
+              <button type="button" onclick="playSingleVideo('_8CDkWuU0qE', 'TIKI TAKA · 136 BPM | Música Cardio & Gym Sin Pausa')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
+                <img src="https://i.ytimg.com/vi/_8CDkWuU0qE/hqdefault.jpg" alt="TIKI TAKA · 136 BPM | Música Cardio &amp; Gym Sin Pausa" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
               <div class="p-space-md flex flex-col justify-between flex-1 gap-space-sm">
                 <div class="flex flex-col gap-1">
-                  <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed-dim">GYMTECH Oficial · 136 BPM</span>
-                  <h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary-container transition-colors line-clamp-2"><a href="https://www.youtube.com/watch?v=_8CDkWuU0qE" onclick="event.preventDefault(); playSingleVideo('_8CDkWuU0qE', 'TIKI TAKA ⚡ 136 BPM | Música Cardio &amp; Gym Sin Pausa')">TIKI TAKA ⚡ 136 BPM | Música Cardio &amp; Gym Sin Pausa</a></h3>
+                  <div class="flex items-center justify-between text-[11px] font-mono">
+                    <span class="text-error font-bold">Estreno #1</span>
+                    <span class="text-primary-fixed-dim">136 BPM</span>
+                  </div>
+                  <h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary-container transition-colors line-clamp-2"><a href="https://www.youtube.com/watch?v=_8CDkWuU0qE" onclick="event.preventDefault(); playSingleVideo('_8CDkWuU0qE', 'TIKI TAKA · 136 BPM | Música Cardio & Gym Sin Pausa')">TIKI TAKA · 136 BPM | Música Cardio &amp; Gym Sin Pausa</a></h3>
                 </div>
-                <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 text-on-surface-variant font-label-sm text-label-sm">
-                  <button type="button" onclick="playSingleVideo('_8CDkWuU0qE', 'TIKI TAKA ⚡ 136 BPM | Música Cardio &amp; Gym Sin Pausa')" class="text-primary-fixed font-bold uppercase hover:underline">▶ Reproducir Aquí</button>
-                  <a href="https://www.youtube.com/watch?v=_8CDkWuU0qE" target="_blank" rel="noopener noreferrer" class="hover:text-error font-bold">YouTube ↗</a>
+                <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 text-on-surface-variant text-xs">
+                  <button type="button" onclick="playSingleVideo('_8CDkWuU0qE', 'TIKI TAKA · 136 BPM | Música Cardio & Gym Sin Pausa')" class="text-primary-fixed font-semibold hover:underline">Reproducir Aquí</button>
+                  <a href="https://www.youtube.com/watch?v=_8CDkWuU0qE" target="_blank" rel="noopener noreferrer" class="hover:text-error font-semibold transition-colors">YouTube ↗</a>
                 </div>
               </div>
             </article>
 
-            <article class="group relative flex flex-col rounded-xl bg-surface-container-low border border-outline-variant/30 hover:border-primary-container/70 shadow-lg hover:shadow-[0_0_30px_rgba(0,229,255,0.2)] transition-all duration-300 overflow-hidden">
-              <button type="button" onclick="playSingleVideo('tjuq5pRvQNk', 'FURIA DE TITÁN 🔥 130 BPM | Entrenamiento Pesado')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
-                <img src="https://i.ytimg.com/vi/tjuq5pRvQNk/hqdefault.jpg" alt="FURIA DE TITÁN 🔥 130 BPM | Entrenamiento Pesado" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-error text-white font-label-sm text-label-sm font-extrabold uppercase tracking-wider flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>ESTRENO #2</div>
-                <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
+            <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
+              <button type="button" onclick="playSingleVideo('tjuq5pRvQNk', 'FURIA DE TITÁN · 130 BPM | Entrenamiento Pesado')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
+                <img src="https://i.ytimg.com/vi/tjuq5pRvQNk/hqdefault.jpg" alt="FURIA DE TITÁN · 130 BPM | Entrenamiento Pesado" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
               <div class="p-space-md flex flex-col justify-between flex-1 gap-space-sm">
                 <div class="flex flex-col gap-1">
-                  <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed-dim">GYMTECH Oficial · 130 BPM</span>
-                  <h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary-container transition-colors line-clamp-2"><a href="https://www.youtube.com/watch?v=tjuq5pRvQNk" onclick="event.preventDefault(); playSingleVideo('tjuq5pRvQNk', 'FURIA DE TITÁN 🔥 130 BPM | Entrenamiento Pesado')">FURIA DE TITÁN 🔥 130 BPM | Entrenamiento Pesado</a></h3>
+                  <div class="flex items-center justify-between text-[11px] font-mono">
+                    <span class="text-error font-bold">Estreno #2</span>
+                    <span class="text-primary-fixed-dim">130 BPM</span>
+                  </div>
+                  <h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary-container transition-colors line-clamp-2"><a href="https://www.youtube.com/watch?v=tjuq5pRvQNk" onclick="event.preventDefault(); playSingleVideo('tjuq5pRvQNk', 'FURIA DE TITÁN · 130 BPM | Entrenamiento Pesado')">FURIA DE TITÁN · 130 BPM | Entrenamiento Pesado</a></h3>
                 </div>
-                <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 text-on-surface-variant font-label-sm text-label-sm">
-                  <button type="button" onclick="playSingleVideo('tjuq5pRvQNk', 'FURIA DE TITÁN 🔥 130 BPM | Entrenamiento Pesado')" class="text-primary-fixed font-bold uppercase hover:underline">▶ Reproducir Aquí</button>
-                  <a href="https://www.youtube.com/watch?v=tjuq5pRvQNk" target="_blank" rel="noopener noreferrer" class="hover:text-error font-bold">YouTube ↗</a>
+                <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 text-on-surface-variant text-xs">
+                  <button type="button" onclick="playSingleVideo('tjuq5pRvQNk', 'FURIA DE TITÁN · 130 BPM | Entrenamiento Pesado')" class="text-primary-fixed font-semibold hover:underline">Reproducir Aquí</button>
+                  <a href="https://www.youtube.com/watch?v=tjuq5pRvQNk" target="_blank" rel="noopener noreferrer" class="hover:text-error font-semibold transition-colors">YouTube ↗</a>
                 </div>
               </div>
             </article>
 
-            <article class="group relative flex flex-col rounded-xl bg-surface-container-low border border-outline-variant/30 hover:border-primary-container/70 shadow-lg hover:shadow-[0_0_30px_rgba(0,229,255,0.2)] transition-all duration-300 overflow-hidden">
-              <button type="button" onclick="playSingleVideo('qwUIlm_LETo', 'PULSO DE TITÁN 🔥 134 BPM | Música para Entrenar Pesado')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
-                <img src="https://i.ytimg.com/vi/qwUIlm_LETo/hqdefault.jpg" alt="PULSO DE TITÁN 🔥 134 BPM | Música para Entrenar Pesado" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-error text-white font-label-sm text-label-sm font-extrabold uppercase tracking-wider flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>ESTRENO #3</div>
-                <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
+            <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
+              <button type="button" onclick="playSingleVideo('qwUIlm_LETo', 'PULSO DE TITÁN · 134 BPM | Música para Entrenar Pesado')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
+                <img src="https://i.ytimg.com/vi/qwUIlm_LETo/hqdefault.jpg" alt="PULSO DE TITÁN · 134 BPM | Música para Entrenar Pesado" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
               <div class="p-space-md flex flex-col justify-between flex-1 gap-space-sm">
                 <div class="flex flex-col gap-1">
-                  <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed-dim">GYMTECH Oficial · 134 BPM</span>
-                  <h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary-container transition-colors line-clamp-2"><a href="https://www.youtube.com/watch?v=qwUIlm_LETo" onclick="event.preventDefault(); playSingleVideo('qwUIlm_LETo', 'PULSO DE TITÁN 🔥 134 BPM | Música para Entrenar Pesado')">PULSO DE TITÁN 🔥 134 BPM | Música para Entrenar Pesado</a></h3>
+                  <div class="flex items-center justify-between text-[11px] font-mono">
+                    <span class="text-error font-bold">Estreno #3</span>
+                    <span class="text-primary-fixed-dim">134 BPM</span>
+                  </div>
+                  <h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary-container transition-colors line-clamp-2"><a href="https://www.youtube.com/watch?v=qwUIlm_LETo" onclick="event.preventDefault(); playSingleVideo('qwUIlm_LETo', 'PULSO DE TITÁN · 134 BPM | Música para Entrenar Pesado')">PULSO DE TITÁN · 134 BPM | Música para Entrenar Pesado</a></h3>
                 </div>
-                <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 text-on-surface-variant font-label-sm text-label-sm">
-                  <button type="button" onclick="playSingleVideo('qwUIlm_LETo', 'PULSO DE TITÁN 🔥 134 BPM | Música para Entrenar Pesado')" class="text-primary-fixed font-bold uppercase hover:underline">▶ Reproducir Aquí</button>
-                  <a href="https://www.youtube.com/watch?v=qwUIlm_LETo" target="_blank" rel="noopener noreferrer" class="hover:text-error font-bold">YouTube ↗</a>
+                <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 text-on-surface-variant text-xs">
+                  <button type="button" onclick="playSingleVideo('qwUIlm_LETo', 'PULSO DE TITÁN · 134 BPM | Música para Entrenar Pesado')" class="text-primary-fixed font-semibold hover:underline">Reproducir Aquí</button>
+                  <a href="https://www.youtube.com/watch?v=qwUIlm_LETo" target="_blank" rel="noopener noreferrer" class="hover:text-error font-semibold transition-colors">YouTube ↗</a>
                 </div>
               </div>
             </article>
 
-            <article class="group relative flex flex-col rounded-xl bg-surface-container-low border border-outline-variant/30 hover:border-primary-container/70 shadow-lg hover:shadow-[0_0_30px_rgba(0,229,255,0.2)] transition-all duration-300 overflow-hidden">
-              <button type="button" onclick="playSingleVideo('3lT3CeKqgPE', 'MODO TITÁN 🔥 138 BPM | Música para Entrenar Pesado')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
-                <img src="https://i.ytimg.com/vi/3lT3CeKqgPE/hqdefault.jpg" alt="MODO TITÁN 🔥 138 BPM | Música para Entrenar Pesado" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-error text-white font-label-sm text-label-sm font-extrabold uppercase tracking-wider flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>ESTRENO #4</div>
-                <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
+            <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
+              <button type="button" onclick="playSingleVideo('3lT3CeKqgPE', 'MODO TITÁN · 138 BPM | Música para Entrenar Pesado')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
+                <img src="https://i.ytimg.com/vi/3lT3CeKqgPE/hqdefault.jpg" alt="MODO TITÁN · 138 BPM | Música para Entrenar Pesado" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
               <div class="p-space-md flex flex-col justify-between flex-1 gap-space-sm">
                 <div class="flex flex-col gap-1">
-                  <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed-dim">GYMTECH Oficial · 138 BPM</span>
-                  <h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary-container transition-colors line-clamp-2"><a href="https://www.youtube.com/watch?v=3lT3CeKqgPE" onclick="event.preventDefault(); playSingleVideo('3lT3CeKqgPE', 'MODO TITÁN 🔥 138 BPM | Música para Entrenar Pesado')">MODO TITÁN 🔥 138 BPM | Música para Entrenar Pesado</a></h3>
+                  <div class="flex items-center justify-between text-[11px] font-mono">
+                    <span class="text-error font-bold">Estreno #4</span>
+                    <span class="text-primary-fixed-dim">138 BPM</span>
+                  </div>
+                  <h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary-container transition-colors line-clamp-2"><a href="https://www.youtube.com/watch?v=3lT3CeKqgPE" onclick="event.preventDefault(); playSingleVideo('3lT3CeKqgPE', 'MODO TITÁN · 138 BPM | Música para Entrenar Pesado')">MODO TITÁN · 138 BPM | Música para Entrenar Pesado</a></h3>
                 </div>
-                <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 text-on-surface-variant font-label-sm text-label-sm">
-                  <button type="button" onclick="playSingleVideo('3lT3CeKqgPE', 'MODO TITÁN 🔥 138 BPM | Música para Entrenar Pesado')" class="text-primary-fixed font-bold uppercase hover:underline">▶ Reproducir Aquí</button>
-                  <a href="https://www.youtube.com/watch?v=3lT3CeKqgPE" target="_blank" rel="noopener noreferrer" class="hover:text-error font-bold">YouTube ↗</a>
+                <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 text-on-surface-variant text-xs">
+                  <button type="button" onclick="playSingleVideo('3lT3CeKqgPE', 'MODO TITÁN · 138 BPM | Música para Entrenar Pesado')" class="text-primary-fixed font-semibold hover:underline">Reproducir Aquí</button>
+                  <a href="https://www.youtube.com/watch?v=3lT3CeKqgPE" target="_blank" rel="noopener noreferrer" class="hover:text-error font-semibold transition-colors">YouTube ↗</a>
                 </div>
               </div>
             </article>
 
-            <article class="group relative flex flex-col rounded-xl bg-surface-container-low border border-outline-variant/30 hover:border-primary-container/70 shadow-lg hover:shadow-[0_0_30px_rgba(0,229,255,0.2)] transition-all duration-300 overflow-hidden">
-              <button type="button" onclick="playSingleVideo('cfa3wtlANsk', 'VELOCIDAD PURA 🔥 160 BPM | Música para Correr &amp; Sprint')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
-                <img src="https://i.ytimg.com/vi/cfa3wtlANsk/hqdefault.jpg" alt="VELOCIDAD PURA 🔥 160 BPM | Música para Correr &amp; Sprint" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-error text-white font-label-sm text-label-sm font-extrabold uppercase tracking-wider flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>ESTRENO #5</div>
-                <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
+            <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
+              <button type="button" onclick="playSingleVideo('cfa3wtlANsk', 'VELOCIDAD PURA · 160 BPM | Música para Correr & Sprint')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
+                <img src="https://i.ytimg.com/vi/cfa3wtlANsk/hqdefault.jpg" alt="VELOCIDAD PURA · 160 BPM | Música para Correr &amp; Sprint" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
               <div class="p-space-md flex flex-col justify-between flex-1 gap-space-sm">
                 <div class="flex flex-col gap-1">
-                  <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed-dim">GYMTECH Oficial · 160 BPM</span>
-                  <h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary-container transition-colors line-clamp-2"><a href="https://www.youtube.com/watch?v=cfa3wtlANsk" onclick="event.preventDefault(); playSingleVideo('cfa3wtlANsk', 'VELOCIDAD PURA 🔥 160 BPM | Música para Correr &amp; Sprint')">VELOCIDAD PURA 🔥 160 BPM | Música para Correr &amp; Sprint</a></h3>
+                  <div class="flex items-center justify-between text-[11px] font-mono">
+                    <span class="text-error font-bold">Estreno #5</span>
+                    <span class="text-primary-fixed-dim">160 BPM</span>
+                  </div>
+                  <h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary-container transition-colors line-clamp-2"><a href="https://www.youtube.com/watch?v=cfa3wtlANsk" onclick="event.preventDefault(); playSingleVideo('cfa3wtlANsk', 'VELOCIDAD PURA · 160 BPM | Música para Correr & Sprint')">VELOCIDAD PURA · 160 BPM | Música para Correr &amp; Sprint</a></h3>
                 </div>
-                <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 text-on-surface-variant font-label-sm text-label-sm">
-                  <button type="button" onclick="playSingleVideo('cfa3wtlANsk', 'VELOCIDAD PURA 🔥 160 BPM | Música para Correr &amp; Sprint')" class="text-primary-fixed font-bold uppercase hover:underline">▶ Reproducir Aquí</button>
-                  <a href="https://www.youtube.com/watch?v=cfa3wtlANsk" target="_blank" rel="noopener noreferrer" class="hover:text-error font-bold">YouTube ↗</a>
+                <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 text-on-surface-variant text-xs">
+                  <button type="button" onclick="playSingleVideo('cfa3wtlANsk', 'VELOCIDAD PURA · 160 BPM | Música para Correr & Sprint')" class="text-primary-fixed font-semibold hover:underline">Reproducir Aquí</button>
+                  <a href="https://www.youtube.com/watch?v=cfa3wtlANsk" target="_blank" rel="noopener noreferrer" class="hover:text-error font-semibold transition-colors">YouTube ↗</a>
                 </div>
               </div>
             </article>
 
-            <article class="group relative flex flex-col rounded-xl bg-surface-container-low border border-outline-variant/30 hover:border-primary-container/70 shadow-lg hover:shadow-[0_0_30px_rgba(0,229,255,0.2)] transition-all duration-300 overflow-hidden">
-              <button type="button" onclick="playSingleVideo('TcqI71ymhjo', 'MODO BESTIA: NO ME DOBLO ⚡ 122 BPM Workout')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
-                <img src="https://i.ytimg.com/vi/TcqI71ymhjo/hqdefault.jpg" alt="MODO BESTIA: NO ME DOBLO ⚡ 122 BPM Workout" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-error text-white font-label-sm text-label-sm font-extrabold uppercase tracking-wider flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>ESTRENO #6</div>
-                <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
+            <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
+              <button type="button" onclick="playSingleVideo('TcqI71ymhjo', 'MODO BESTIA: NO ME DOBLO · 122 BPM Workout')" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
+                <img src="https://i.ytimg.com/vi/TcqI71ymhjo/hqdefault.jpg" alt="MODO BESTIA: NO ME DOBLO · 122 BPM Workout" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity shadow-lg"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
               </button>
               <div class="p-space-md flex flex-col justify-between flex-1 gap-space-sm">
                 <div class="flex flex-col gap-1">
-                  <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed-dim">GYMTECH Oficial · 122 BPM</span>
-                  <h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary-container transition-colors line-clamp-2"><a href="https://www.youtube.com/watch?v=TcqI71ymhjo" onclick="event.preventDefault(); playSingleVideo('TcqI71ymhjo', 'MODO BESTIA: NO ME DOBLO ⚡ 122 BPM Workout')">MODO BESTIA: NO ME DOBLO ⚡ 122 BPM Workout</a></h3>
+                  <div class="flex items-center justify-between text-[11px] font-mono">
+                    <span class="text-error font-bold">Estreno #6</span>
+                    <span class="text-primary-fixed-dim">122 BPM</span>
+                  </div>
+                  <h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary-container transition-colors line-clamp-2"><a href="https://www.youtube.com/watch?v=TcqI71ymhjo" onclick="event.preventDefault(); playSingleVideo('TcqI71ymhjo', 'MODO BESTIA: NO ME DOBLO · 122 BPM Workout')">MODO BESTIA: NO ME DOBLO · 122 BPM Workout</a></h3>
                 </div>
-                <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 text-on-surface-variant font-label-sm text-label-sm">
-                  <button type="button" onclick="playSingleVideo('TcqI71ymhjo', 'MODO BESTIA: NO ME DOBLO ⚡ 122 BPM Workout')" class="text-primary-fixed font-bold uppercase hover:underline">▶ Reproducir Aquí</button>
-                  <a href="https://www.youtube.com/watch?v=TcqI71ymhjo" target="_blank" rel="noopener noreferrer" class="hover:text-error font-bold">YouTube ↗</a>
+                <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 text-on-surface-variant text-xs">
+                  <button type="button" onclick="playSingleVideo('TcqI71ymhjo', 'MODO BESTIA: NO ME DOBLO · 122 BPM Workout')" class="text-primary-fixed font-semibold hover:underline">Reproducir Aquí</button>
+                  <a href="https://www.youtube.com/watch?v=TcqI71ymhjo" target="_blank" rel="noopener noreferrer" class="hover:text-error font-semibold transition-colors">YouTube ↗</a>
                 </div>
               </div>
             </article>
@@ -998,13 +1073,10 @@
       </section>
 
       <!-- SECCIÓN 4B: MATRIZ DE DISCIPLINAS Y BPM (OPTIMIZACIÓN SEMÁNTICA GOOGLE SEARCH & AEO) -->
-      <section id="disciplinas-section" class="w-full px-margin-mobile lg:px-margin py-space-2xl border-t border-outline-variant/20">
+      <section id="disciplinas-section" class="w-full px-margin-mobile lg:px-margin py-space-xl border-t border-outline-variant/20">
         <div class="flex flex-col gap-space-lg">
           <div class="flex flex-col gap-space-xs max-w-3xl">
-            <span class="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full bg-tertiary-fixed/10 border border-tertiary-fixed/30 text-tertiary-fixed font-label-sm text-label-sm uppercase tracking-widest">
-              CADENCIA POR DISCIPLINA
-            </span>
-            <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg uppercase tracking-tight text-on-surface font-extrabold">
+            <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg tracking-tight text-on-surface font-extrabold">
               Música Calibrada por <span class="text-tertiary-fixed">BPM y Objetivo</span>
             </h2>
             <p class="font-body-md text-body-md text-on-surface-variant">
@@ -1013,223 +1085,211 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-gutter">
-            <button type="button" onclick="playPlaylist('PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ', true)" class="text-left p-space-md rounded-xl bg-surface-container-low/80 border border-outline-variant/30 hover:border-primary-container/60 transition-all flex flex-col gap-2">
-              <span class="font-mono text-label-sm text-primary-container font-bold uppercase">136 – 160 BPM · CARDIO &amp; HIIT</span>
+            <button type="button" onclick="playPlaylist('PLgP3S4NezI3gQzPdRMgIPRo2N9yA6qfOQ', true)" class="gt-card text-left p-space-md rounded-xl flex flex-col gap-2">
+              <span class="font-mono text-xs text-primary-container font-bold">136-160 BPM · Cardio &amp; HIIT</span>
               <h3 class="font-title-md text-title-md font-bold text-on-surface">Cardio Extremo &amp; Sprints</h3>
-              <p class="text-xs text-on-surface-variant">EDM, Dubstep y ritmos rápidos pensados para intervalos de alta intensidad, caminadora, elíptica y ciclismo indoor.</p>
+              <p class="text-xs text-on-surface-variant leading-relaxed">EDM, Dubstep y ritmos rápidos pensados para intervalos de alta intensidad, caminadora, elíptica y ciclismo indoor.</p>
             </button>
 
-            <button type="button" onclick="playPlaylist('PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq', true)" class="text-left p-space-md rounded-xl bg-surface-container-low/80 border border-outline-variant/30 hover:border-secondary-container/60 transition-all flex flex-col gap-2">
-              <span class="font-mono text-label-sm text-secondary-fixed font-bold uppercase">130 – 136 BPM · BAILE &amp; AERÓBICO</span>
+            <button type="button" onclick="playPlaylist('PLgP3S4NezI3gJti_jgXbHgZMHZCCy6zRq', true)" class="gt-card gt-card-amber text-left p-space-md rounded-xl flex flex-col gap-2">
+              <span class="font-mono text-xs text-secondary-fixed font-bold">130-136 BPM · Baile &amp; Aeróbico</span>
               <h3 class="font-title-md text-title-md font-bold text-on-surface">Zumba Fitness &amp; Cardio Flow</h3>
-              <p class="text-xs text-on-surface-variant">Merengue fitness, ritmos latinos y cadencias bailables para clases grupales e instructores de acondicionamiento.</p>
+              <p class="text-xs text-on-surface-variant leading-relaxed">Merengue fitness, ritmos latinos y cadencias bailables para clases grupales e instructores de acondicionamiento.</p>
             </button>
 
-            <button type="button" onclick="playPlaylist('PLgP3S4NezI3iC8SOfyUKocsX9EsyFD3oZ', true)" class="text-left p-space-md rounded-xl bg-surface-container-low/80 border border-outline-variant/30 hover:border-primary-container/60 transition-all flex flex-col gap-2">
-              <span class="font-mono text-label-sm text-primary-container font-bold uppercase">130 – 142 BPM · RESISTENCIA</span>
+            <button type="button" onclick="playPlaylist('PLgP3S4NezI3iC8SOfyUKocsX9EsyFD3oZ', true)" class="gt-card text-left p-space-md rounded-xl flex flex-col gap-2">
+              <span class="font-mono text-xs text-primary-container font-bold">130-142 BPM · Resistencia</span>
               <h3 class="font-title-md text-title-md font-bold text-on-surface">Hard Techno &amp; Phonk Gym</h3>
-              <p class="text-xs text-on-surface-variant">Bajos profundos y pulso industrial sostenido para mantener la concentración en sesiones largas de gimnasio.</p>
+              <p class="text-xs text-on-surface-variant leading-relaxed">Bajos profundos y pulso industrial sostenido para mantener la concentración en sesiones largas de gimnasio.</p>
             </button>
 
-            <button type="button" onclick="playPlaylist('PLgP3S4NezI3jUqQuN6bDRtecntYabYj5s', true)" class="text-left p-space-md rounded-xl bg-surface-container-low/80 border border-outline-variant/30 hover:border-tertiary-fixed/60 transition-all flex flex-col gap-2">
-              <span class="font-mono text-label-sm text-tertiary-fixed font-bold uppercase">122 – 140 BPM · FUERZA PESADA</span>
+            <button type="button" onclick="playPlaylist('PLgP3S4NezI3jUqQuN6bDRtecntYabYj5s', true)" class="gt-card text-left p-space-md rounded-xl flex flex-col gap-2">
+              <span class="font-mono text-xs text-tertiary-fixed font-bold">122-140 BPM · Fuerza Pesada</span>
               <h3 class="font-title-md text-title-md font-bold text-on-surface">Rock, Metal &amp; Rap Épico</h3>
-              <p class="text-xs text-on-surface-variant">Guitarras combativas y energía cruda para acompañar tus series pesadas de sentadilla, press de banca y peso muerto.</p>
+              <p class="text-xs text-on-surface-variant leading-relaxed">Guitarras combativas y energía cruda para acompañar tus series pesadas de sentadilla, press de banca y peso muerto.</p>
             </button>
           </div>
         </div>
       </section>
 
       <!-- SECCIÓN 4.5: APP OFICIAL GYMTECH PULSE (WEB PWA + ANDROID APK) -->
-      <section id="pulse-app-section" class="w-full px-margin-mobile lg:px-margin pt-space-2xl">
-        <div class="relative w-full rounded-2xl overflow-hidden p-[1px] bg-gradient-to-r from-primary-container/60 via-tertiary-fixed/50 to-secondary-container/60 shadow-[0_0_40px_rgba(0,229,255,0.16)]">
-          <div class="relative w-full rounded-2xl bg-surface-container-low/95 p-5 sm:p-space-lg md:p-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center overflow-hidden">
-            <div class="absolute -left-24 -bottom-24 w-80 h-80 bg-primary-container/15 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -right-24 -top-24 w-80 h-80 bg-tertiary-fixed/10 rounded-full blur-3xl pointer-events-none"></div>
+      <section id="pulse-app-section" class="w-full px-margin-mobile lg:px-margin py-space-xl border-t border-outline-variant/20">
+        <div class="gt-panel-surface relative w-full rounded-2xl p-5 sm:p-space-lg md:p-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center overflow-hidden">
+          <div class="lg:col-span-8 flex flex-col gap-space-sm">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-tertiary-fixed">
+              <span class="material-symbols-outlined text-[16px]">bolt</span>
+              <span>Gratis, sin cuentas y modo offline</span>
+            </div>
 
-            <div class="lg:col-span-8 flex flex-col gap-space-sm z-10">
-              <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-tertiary-fixed/15 border border-tertiary-fixed/40 text-tertiary-fixed font-mono text-[11px] font-bold uppercase tracking-widest">
-                <span class="material-symbols-outlined text-[15px]">bolt</span>
-                <span>100% GRATIS · SIN CUENTAS · OFFLINE</span>
+            <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg tracking-tight text-on-surface font-extrabold">
+              GYMTECH <span class="text-primary-container">Pulse</span>: Coach Científico y BPM Sync
+            </h2>
+
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+              Lleva tu rutina del gimnasio en el bolsillo, incluso sin señal. Se adapta a las máquinas reales de tu gym (de barrio, comercial, casa o calistenia) y sincroniza tu entrenamiento con las playlists oficiales de <strong>@GymtechOficial</strong>.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm text-on-surface-variant">
+              <div class="flex items-start gap-2.5 bg-surface-container-lowest/80 border border-outline-variant/25 rounded-xl p-3">
+                <span class="material-symbols-outlined text-primary-container text-[18px] shrink-0">swap_horiz</span>
+                <span><strong class="text-on-surface">Botón «Máquina ocupada»:</strong> reemplazo inmediato según el equipo real de tu gym.</span>
               </div>
-
-              <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg uppercase tracking-tight text-on-surface font-extrabold">
-                GYMTECH <span class="text-primary-container">Pulse</span> — Tu Coach Científico + BPM Sync
-              </h2>
-
-              <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
-                Lleva tu rutina del gimnasio en el bolsillo, incluso sin señal. Se adapta a las máquinas reales de tu gym (de barrio, comercial, casa o calistenia) y sincroniza tu entrenamiento con las playlists oficiales de <strong>@GymtechOficial</strong>.
-              </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm text-on-surface-variant">
-                <div class="flex items-start gap-2 bg-surface-container-lowest/80 border border-outline-variant/30 rounded-xl p-3">
-                  <span class="material-symbols-outlined text-primary-container text-[18px] shrink-0">swap_horiz</span>
-                  <span><strong class="text-on-surface">Botón «Máquina ocupada»:</strong> reemplazo inmediato según el equipo real de tu gym.</span>
-                </div>
-                <div class="flex items-start gap-2 bg-surface-container-lowest/80 border border-outline-variant/30 rounded-xl p-3">
-                  <span class="material-symbols-outlined text-tertiary-fixed text-[18px] shrink-0">monitoring</span>
-                  <span><strong class="text-on-surface">Semáforo Muscular 3D:</strong> progresión doble, RIR 1–2 y cronómetro de descanso persistente.</span>
-                </div>
-                <div class="flex items-start gap-2 bg-surface-container-lowest/80 border border-outline-variant/30 rounded-xl p-3">
-                  <span class="material-symbols-outlined text-secondary-fixed-dim text-[18px] shrink-0">graphic_eq</span>
-                  <span><strong class="text-on-surface">GYMTECH BPM Sync:</strong> playlists calibradas a 124–145 BPM (-14 LUFS) según tu sesión del día.</span>
-                </div>
-                <div class="flex items-start gap-2 bg-surface-container-lowest/80 border border-outline-variant/30 rounded-xl p-3">
-                  <span class="material-symbols-outlined text-primary-fixed-dim text-[18px] shrink-0">offline_pin</span>
-                  <span><strong class="text-on-surface">Cero suscripciones:</strong> tus datos viven en tu dispositivo con respaldo local .JSON.</span>
-                </div>
+              <div class="flex items-start gap-2.5 bg-surface-container-lowest/80 border border-outline-variant/25 rounded-xl p-3">
+                <span class="material-symbols-outlined text-tertiary-fixed text-[18px] shrink-0">monitoring</span>
+                <span><strong class="text-on-surface">Semáforo Muscular 3D:</strong> progresión doble, RIR 1-2 y cronómetro de descanso persistente.</span>
               </div>
-
-              <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 pt-2">
-                <a href="pulse/" class="flex items-center justify-center gap-2 px-space-lg py-3 bg-gradient-to-r from-primary-container to-tertiary-fixed text-[#060911] font-label-lg text-[13px] sm:text-label-lg font-extrabold uppercase tracking-wider rounded-lg shadow-[0_0_24px_rgba(0,229,255,0.35)] hover:brightness-110 transition-all">
-                  <span class="material-symbols-outlined text-[20px]">install_mobile</span>
-                  <span>Abrir App Web / iPhone</span>
-                </a>
-                <a href="https://github.com/gymtech25-ai/gymtech-pulse-releases/releases/latest/download/gymtech-pulse.apk" class="flex items-center justify-center gap-2 px-space-lg py-3 bg-surface-container-high border border-primary-container/60 text-primary-fixed font-label-lg text-[13px] sm:text-label-lg uppercase tracking-wider rounded-lg hover:bg-primary-container hover:text-[#060911] transition-all">
-                  <span class="material-symbols-outlined text-[20px]">download</span>
-                  <span>Descargar APK Android (v1.0.0)</span>
-                </a>
-                <a href="pulse/manual/" class="flex items-center justify-center gap-1.5 px-4 py-3 bg-surface-container-low border border-outline-variant/60 text-on-surface font-label-lg text-[13px] sm:text-label-lg uppercase tracking-wider rounded-lg hover:border-tertiary-fixed hover:text-tertiary-fixed transition-all">
-                  <span class="material-symbols-outlined text-[18px]">menu_book</span>
-                  <span>Manual / Ayuda</span>
-                </a>
-                <a href="https://github.com/gymtech25-ai/gymtech-pulse-releases/releases/latest" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 px-3 py-2 text-on-surface-variant hover:text-primary-fixed font-mono text-[11px] uppercase tracking-wider transition-colors">
-                  <span class="material-symbols-outlined text-[15px]">verified_user</span>
-                  <span>SHA-256 / Releases</span>
-                </a>
+              <div class="flex items-start gap-2.5 bg-surface-container-lowest/80 border border-outline-variant/25 rounded-xl p-3">
+                <span class="material-symbols-outlined text-secondary-fixed-dim text-[18px] shrink-0">graphic_eq</span>
+                <span><strong class="text-on-surface">GYMTECH BPM Sync:</strong> playlists calibradas a 124-145 BPM (-14 LUFS) según tu sesión del día.</span>
+              </div>
+              <div class="flex items-start gap-2.5 bg-surface-container-lowest/80 border border-outline-variant/25 rounded-xl p-3">
+                <span class="material-symbols-outlined text-primary-fixed-dim text-[18px] shrink-0">offline_pin</span>
+                <span><strong class="text-on-surface">Cero suscripciones:</strong> tus datos viven en tu dispositivo con respaldo local .JSON.</span>
               </div>
             </div>
 
-            <div class="lg:col-span-4 z-10">
-              <a href="pulse/" class="block relative rounded-2xl overflow-hidden border border-primary-container/40 shadow-[0_0_30px_rgba(0,229,255,0.2)] group">
-                <img src="pulse/images/hero-athlete-stitch.jpg" alt="GYMTECH Pulse App" loading="lazy" class="w-full h-64 sm:h-72 object-cover object-top group-hover:scale-105 transition-transform duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#060911] via-[#060911]/35 to-transparent"></div>
-                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <div>
-                    <div class="font-mono text-[10px] text-tertiary-fixed font-bold uppercase tracking-widest">PWA + ANDROID APK</div>
-                    <div class="font-headline-sm text-lg font-extrabold text-white uppercase">Entrar a GYMTECH Pulse</div>
-                  </div>
-                  <span class="w-10 h-10 rounded-xl bg-primary-container text-[#060911] flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-[22px]">arrow_forward</span>
-                  </span>
-                </div>
+            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 pt-2">
+              <a href="pulse/" class="gt-btn-primary flex items-center justify-center gap-2 px-space-lg py-3 text-[13px] font-bold rounded-lg transition-opacity">
+                <span class="material-symbols-outlined text-[20px]">install_mobile</span>
+                <span>Abrir App Web / iPhone</span>
+              </a>
+              <a href="https://github.com/gymtech25-ai/gymtech-pulse-releases/releases/latest/download/gymtech-pulse.apk" class="flex items-center justify-center gap-2 px-space-lg py-3 bg-surface-container-high border border-primary-container/50 text-primary-fixed text-[13px] font-semibold rounded-lg hover:bg-primary-container hover:text-surface-dim transition-colors">
+                <span class="material-symbols-outlined text-[20px]">download</span>
+                <span>Descargar APK Android (v1.0.0)</span>
+              </a>
+              <a href="pulse/manual/" class="flex items-center justify-center gap-1.5 px-4 py-3 bg-surface-container-low border border-outline-variant/40 text-on-surface text-[13px] font-semibold rounded-lg hover:border-tertiary-fixed hover:text-tertiary-fixed transition-colors">
+                <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                <span>Manual / Ayuda</span>
+              </a>
+              <a href="https://github.com/gymtech25-ai/gymtech-pulse-releases/releases/latest" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 px-3 py-2 text-on-surface-variant hover:text-primary-fixed font-mono text-[11px] transition-colors">
+                <span class="material-symbols-outlined text-[15px]">verified_user</span>
+                <span>SHA-256</span>
               </a>
             </div>
+          </div>
+
+          <div class="lg:col-span-4 flex justify-center">
+            <a href="pulse/" class="gt-card block w-full max-w-[300px] rounded-2xl overflow-hidden group">
+              <div class="relative w-full h-[420px] overflow-hidden bg-surface-container-lowest">
+                <img src="pulse/images/pulse-app-preview.webp" alt="Interfaz oficial de GYMTECH Pulse App" loading="lazy" class="w-full h-full object-cover object-top" />
+              </div>
+              <div class="p-3.5 flex items-center justify-between gap-3 border-t border-outline-variant/20">
+                <div>
+                  <div class="font-mono text-[11px] text-tertiary-fixed font-bold">PWA + Android APK</div>
+                  <div class="font-headline-sm text-base font-extrabold text-on-surface">Entrar a GYMTECH Pulse</div>
+                </div>
+                <span class="w-9 h-9 rounded-lg bg-primary-container text-surface-dim flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                </span>
+              </div>
+            </a>
           </div>
         </div>
       </section>
 
       <!-- SECCIÓN 5: COMUNIDAD Y ALERTAS (CONECTADA A GOOGLE SHEETS) -->
-      <section id="comunidad-section" class="w-full px-margin-mobile lg:px-margin py-space-2xl">
-        <div class="relative w-full rounded-2xl overflow-hidden p-[1px] bg-gradient-to-r from-primary-container/40 via-secondary-container/50 to-primary-container/40 shadow-[0_0_40px_rgba(205,72,0,0.15)]">
-          <div class="relative w-full rounded-2xl bg-surface-container-low/95 p-5 sm:p-space-lg md:p-space-xl flex flex-col lg:flex-row items-center justify-between gap-space-lg overflow-hidden">
-            <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-secondary-container/20 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -left-20 -top-20 w-80 h-80 bg-primary-container/15 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div class="flex items-center gap-space-md max-w-xl z-10">
-              <div class="hidden sm:flex items-center justify-center w-16 h-16 rounded-xl bg-surface-container-high border border-secondary-container/50 p-1.5 shadow-[0_0_24px_rgba(205,72,0,0.3)] shrink-0">
-                <img src="logo-gymtech.webp" alt="Logo GYMTECH" loading="lazy" class="w-full h-full object-cover rounded-lg" />
-              </div>
-              <div class="flex flex-col gap-1">
-                <span class="font-headline-sm text-[19px] sm:text-headline-sm uppercase font-extrabold tracking-tight text-on-surface">
-                  ¿Listo para el próximo drop musical?
-                </span>
-                <p class="font-body-md text-body-md text-on-surface-variant">
-                  Recibe aviso prioritario cada vez que subimos una nueva sesión de Cardio, Zumba, Techno, Fuerza o Podcast a YouTube.
-                </p>
-              </div>
+      <section id="comunidad-section" class="w-full px-margin-mobile lg:px-margin py-space-xl">
+        <div class="gt-panel-surface relative w-full rounded-2xl p-5 sm:p-space-lg md:p-space-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-lg">
+          <div class="flex items-center gap-space-md max-w-xl">
+            <div class="hidden sm:flex items-center justify-center w-14 h-14 rounded-xl bg-surface-container-high border border-outline-variant/30 p-1.5 shrink-0">
+              <img src="logo-gymtech.webp" alt="Logo GYMTECH" loading="lazy" class="w-full h-full object-cover rounded-lg" />
             </div>
-
-            <div class="w-full lg:w-auto lg:min-w-[420px] max-w-lg z-10">
-              <form id="vip-form" class="flex flex-col sm:flex-row gap-2 sm:gap-space-xs" onsubmit="handleNotifySubmit(event)">
-                <input id="subscriber-email" type="email" required placeholder="Ingresa tu correo electrónico..." aria-label="Correo electrónico" class="w-full sm:min-w-[260px] flex-1 bg-surface-container-lowest border border-outline-variant/50 rounded-lg px-4 py-3 text-on-surface placeholder:text-outline text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" />
-                <button type="submit" class="px-space-lg py-3 bg-gradient-to-r from-secondary-container to-secondary text-on-secondary-container font-label-lg text-label-lg uppercase tracking-wider rounded-lg shadow-[0_0_20px_rgba(205,72,0,0.4)] hover:brightness-110 transition-all whitespace-nowrap">
-                  Avisarme
-                </button>
-              </form>
-              <p id="notify-feedback" class="hidden text-xs text-tertiary-fixed font-semibold mt-2"></p>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline-sm text-[20px] sm:text-headline-sm font-extrabold tracking-tight text-on-surface">
+                ¿Listo para el próximo estreno musical?
+              </h2>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                Recibe aviso prioritario cada vez que subimos una nueva sesión de Cardio, Zumba, Techno, Fuerza o Podcast a YouTube.
+              </p>
             </div>
+          </div>
+
+          <div class="w-full lg:w-auto lg:min-w-[420px] max-w-lg">
+            <form id="vip-form" class="flex flex-col sm:flex-row gap-2 sm:gap-space-xs" onsubmit="handleNotifySubmit(event)">
+              <input id="subscriber-email" type="email" required placeholder="Ingresa tu correo electrónico..." aria-label="Correo electrónico" class="w-full sm:min-w-[260px] flex-1 bg-surface-container-lowest border border-outline-variant/40 rounded-lg px-4 py-3 text-on-surface placeholder:text-outline text-body-md focus:outline-none focus:border-secondary transition-colors" />
+              <button type="submit" class="px-space-lg py-3 bg-secondary-container text-on-secondary-container font-label-lg text-[14px] font-bold rounded-lg hover:brightness-110 transition-opacity whitespace-nowrap">
+                Avisarme
+              </button>
+            </form>
+            <p id="notify-feedback" class="hidden text-xs text-tertiary-fixed font-semibold mt-2"></p>
           </div>
         </div>
       </section>
 
       <!-- SECCIÓN 6: FAQ INTERACTIVO -->
-      <section id="faq-section" class="w-full px-margin-mobile lg:px-margin pb-space-2xl">
+      <section id="faq-section" class="w-full px-margin-mobile lg:px-margin pb-space-2xl pt-space-md">
         <div class="max-w-4xl mx-auto flex flex-col gap-space-lg">
           <div class="text-center flex flex-col items-center gap-space-xs">
-            <span class="px-2.5 py-0.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-sm text-label-sm uppercase tracking-widest">
-              GUÍA DE ENTRENAMIENTO
-            </span>
-            <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg uppercase tracking-tight text-on-surface font-extrabold">
+            <h2 class="font-headline-lg text-[26px] leading-[32px] lg:text-headline-lg tracking-tight text-on-surface font-extrabold">
               Preguntas <span class="text-primary-container">Frecuentes</span>
             </h2>
           </div>
 
           <div class="flex flex-col gap-space-sm" id="faq-accordion">
-            <div class="faq-item rounded-xl bg-surface-container-low/80 border border-outline-variant/30 overflow-hidden transition-all duration-300">
+            <div class="faq-item rounded-xl bg-surface-container-low/90 border border-outline-variant/30 overflow-hidden">
               <button class="faq-toggle w-full p-space-md text-left flex items-center justify-between gap-space-md" type="button">
                 <span class="font-title-md text-[16px] sm:text-title-md font-bold text-on-surface">
                   ¿Qué tipo de música y contenido publica el canal GYMTECH?
                 </span>
                 <span class="faq-icon material-symbols-outlined text-primary-container transition-transform duration-300 text-[24px] shrink-0">expand_more</span>
               </button>
-              <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 px-space-md text-on-surface-variant font-body-md text-body-md">
+              <div class="faq-content max-h-0 overflow-hidden transition-opacity duration-200 px-space-md text-on-surface-variant font-body-md text-body-md">
                 <div class="pb-space-md pt-1 border-t border-outline-variant/20">
-                  GYMTECH produce sesiones musicales continuas diseñadas para entrenamiento físico: Cardio y HIIT (136–160 BPM), Zumba Fitness (130–136 BPM), Hard Techno y Phonk, Rock y Metal para entrenamiento pesado, Gym Rap motivacional y episodios de GYMTECH Podcast y GYMTECH Academy.
+                  GYMTECH produce sesiones musicales continuas diseñadas para entrenamiento físico: Cardio y HIIT (136 a 160 BPM), Zumba Fitness (130 a 136 BPM), Hard Techno y Phonk, Rock y Metal para entrenamiento pesado, Gym Rap motivacional y episodios de GYMTECH Podcast y GYMTECH Academy.
                 </div>
               </div>
             </div>
 
-            <div class="faq-item rounded-xl bg-surface-container-low/80 border border-outline-variant/30 overflow-hidden transition-all duration-300">
+            <div class="faq-item rounded-xl bg-surface-container-low/90 border border-outline-variant/30 overflow-hidden">
               <button class="faq-toggle w-full p-space-md text-left flex items-center justify-between gap-space-md" type="button">
                 <span class="font-title-md text-[16px] sm:text-title-md font-bold text-on-surface">
                   ¿Puedo reproducir las playlists completas en mi gimnasio o clase grupal?
                 </span>
                 <span class="faq-icon material-symbols-outlined text-primary-container transition-transform duration-300 text-[24px] shrink-0">expand_more</span>
               </button>
-              <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 px-space-md text-on-surface-variant font-body-md text-body-md">
+              <div class="faq-content max-h-0 overflow-hidden transition-opacity duration-200 px-space-md text-on-surface-variant font-body-md text-body-md">
                 <div class="pb-space-md pt-1 border-t border-outline-variant/20">
                   Sí. Haz clic en cualquiera de nuestras 10 playlists oficiales para cargarla en el reproductor superior y escuchar todas sus sesiones de forma continua sin interrupciones, o ábrela directamente en YouTube.
                 </div>
               </div>
             </div>
 
-            <div class="faq-item rounded-xl bg-surface-container-low/80 border border-outline-variant/30 overflow-hidden transition-all duration-300">
+            <div class="faq-item rounded-xl bg-surface-container-low/90 border border-outline-variant/30 overflow-hidden">
               <button class="faq-toggle w-full p-space-md text-left flex items-center justify-between gap-space-md" type="button">
                 <span class="font-title-md text-[16px] sm:text-title-md font-bold text-on-surface">
                   ¿Qué rango de BPM y estándar de sonido manejan las sesiones de GYMTECH?
                 </span>
                 <span class="faq-icon material-symbols-outlined text-primary-container transition-transform duration-300 text-[24px] shrink-0">expand_more</span>
               </button>
-              <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 px-space-md text-on-surface-variant font-body-md text-body-md">
+              <div class="faq-content max-h-0 overflow-hidden transition-opacity duration-200 px-space-md text-on-surface-variant font-body-md text-body-md">
                 <div class="pb-space-md pt-1 border-t border-outline-variant/20">
-                  Cada sesión mantiene una cadencia constante por disciplina (122–160 BPM) y masterización EBU R128 calibrada a -14.0 LUFS con margen True Peak de -1.0 dBTP para ofrecer volumen consistente en audífonos y altavoces de gimnasio.
+                  Cada sesión mantiene una cadencia constante por disciplina (122 a 160 BPM) y masterización EBU R128 calibrada a -14.0 LUFS con margen True Peak de -1.0 dBTP para ofrecer volumen consistente en audífonos y altavoces de gimnasio.
                 </div>
               </div>
             </div>
 
-            <div class="faq-item rounded-xl bg-surface-container-low/80 border border-outline-variant/30 overflow-hidden transition-all duration-300">
+            <div class="faq-item rounded-xl bg-surface-container-low/90 border border-outline-variant/30 overflow-hidden">
               <button class="faq-toggle w-full p-space-md text-left flex items-center justify-between gap-space-md" type="button">
                 <span class="font-title-md text-[16px] sm:text-title-md font-bold text-on-surface">
                   ¿Cómo se actualiza el catálogo de videos en esta web?
                 </span>
                 <span class="faq-icon material-symbols-outlined text-primary-container transition-transform duration-300 text-[24px] shrink-0">expand_more</span>
               </button>
-              <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 px-space-md text-on-surface-variant font-body-md text-body-md">
+              <div class="faq-content max-h-0 overflow-hidden transition-opacity duration-200 px-space-md text-on-surface-variant font-body-md text-body-md">
                 <div class="pb-space-md pt-1 border-t border-outline-variant/20">
                   Esta página está sincronizada directamente con el canal oficial de GYMTECH (@GymtechOficial) y sus 10 listas de reproducción en YouTube, incorporando cada estreno largo automáticamente y rotando las recomendaciones de forma aleatoria.
                 </div>
               </div>
             </div>
 
-            <div class="faq-item rounded-xl bg-surface-container-low/80 border border-outline-variant/30 overflow-hidden transition-all duration-300">
+            <div class="faq-item rounded-xl bg-surface-container-low/90 border border-outline-variant/30 overflow-hidden">
               <button class="faq-toggle w-full p-space-md text-left flex items-center justify-between gap-space-md" type="button">
                 <span class="font-title-md text-[16px] sm:text-title-md font-bold text-on-surface">
                   ¿Cómo recibo avisos cuando se estrena una nueva sesión o playlist?
                 </span>
                 <span class="faq-icon material-symbols-outlined text-primary-container transition-transform duration-300 text-[24px] shrink-0">expand_more</span>
               </button>
-              <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 px-space-md text-on-surface-variant font-body-md text-body-md">
+              <div class="faq-content max-h-0 overflow-hidden transition-opacity duration-200 px-space-md text-on-surface-variant font-body-md text-body-md">
                 <div class="pb-space-md pt-1 border-t border-outline-variant/20">
                   Puedes suscribirte al canal oficial de YouTube o registrar tu correo en la sección Comunidad de este portal para recibir alertas prioritarias de cada estreno.
                 </div>
@@ -1243,38 +1303,38 @@
   </main>
 
   <!-- FOOTER CON LOGO REAL + CORROBORACIÓN MULTICANAL -->
-  <footer class="w-full bg-[#07090f] border-t border-primary-container/20 py-space-lg">
-    <div class="w-full px-margin-mobile lg:px-margin flex flex-col md:flex-row items-center justify-between gap-space-md text-center md:text-left">
+  <footer class="w-full border-t border-outline-variant/20 py-space-lg" style="background-color: var(--gt-bg);">
+    <div class="w-full px-margin-mobile lg:px-margin flex flex-col lg:flex-row items-center justify-between gap-space-md text-center lg:text-left">
       <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-space-md">
         <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg overflow-hidden border border-primary-container/50 p-0.5 shadow-[0_0_12px_rgba(0,229,255,0.3)] shrink-0">
+          <div class="w-8 h-8 rounded-lg overflow-hidden border border-outline-variant/40 p-0.5 shrink-0">
             <img alt="Gymtech Logo" loading="lazy" class="w-full h-full object-cover rounded" src="logo-gymtech.webp" />
           </div>
           <span class="font-headline-sm text-label-lg italic font-extrabold tracking-tight text-on-surface uppercase">
             GYM<span class="text-primary-container">TECH</span>
           </span>
         </div>
-        <span class="text-outline font-mono text-[11px]">© 2026 WORKOUT MUSIC HUB · TODOS LOS DERECHOS RESERVADOS.</span>
+        <span class="text-outline text-xs">© 2026 Workout Music Hub · Todos los derechos reservados.</span>
       </div>
 
-      <div class="flex flex-wrap items-center justify-center gap-space-md">
-        <a class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-wider text-tertiary-fixed hover:text-primary-container transition-colors" href="pulse/">
+      <div class="flex flex-wrap lg:flex-nowrap items-center justify-center gap-3 sm:gap-space-md text-xs font-semibold whitespace-nowrap">
+        <a class="flex items-center gap-1.5 text-tertiary-fixed hover:text-primary-container transition-colors" href="pulse/">
           <span class="material-symbols-outlined text-[16px]">bolt</span>
-          <span>APP PULSE</span>
+          <span>App Pulse</span>
         </a>
-        <a class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-error transition-colors" href="https://www.youtube.com/channel/UCr1RJJXvZZDCx088iD7UqaQ" rel="noopener noreferrer" target="_blank">
+        <a class="flex items-center gap-1.5 text-on-surface-variant hover:text-error transition-colors" href="https://www.youtube.com/channel/UCr1RJJXvZZDCx088iD7UqaQ" rel="noopener noreferrer" target="_blank">
           <span class="material-symbols-outlined text-[16px]">smart_display</span>
-          <span>YOUTUBE OFICIAL</span>
+          <span>YouTube Oficial</span>
         </a>
-        <a class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-primary-container transition-colors" href="https://www.facebook.com/611036508770279" rel="noopener noreferrer" target="_blank">
+        <a class="flex items-center gap-1.5 text-on-surface-variant hover:text-primary-container transition-colors" href="https://www.facebook.com/611036508770279" rel="noopener noreferrer" target="_blank">
           <span class="material-symbols-outlined text-[16px]">groups</span>
-          <span>FACEBOOK</span>
+          <span>Facebook</span>
         </a>
-        <a class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-primary-container transition-colors" href="en/" hreflang="en" lang="en">
-          <span>ENGLISH HUB</span>
+        <a class="flex items-center gap-1.5 text-on-surface-variant hover:text-primary-container transition-colors" href="en/" hreflang="en" lang="en">
+          <span>English Hub</span>
         </a>
-        <a href="#reproductor" class="flex items-center gap-space-xs px-3 py-1 bg-surface-container-high/80 border border-primary-container/30 rounded-full text-primary-fixed-dim font-mono text-label-sm uppercase tracking-widest font-bold hover:border-primary-container transition-colors">
-          <span>SUBIR ↑</span>
+        <a href="#reproductor" class="flex items-center gap-1 px-3 py-1 bg-surface-container-high border border-outline-variant/40 rounded-full text-primary-fixed-dim hover:border-primary-container transition-colors">
+          <span>Subir ↑</span>
         </a>
       </div>
     </div>
@@ -1409,6 +1469,18 @@
     let autoRotateTimer = null;
     const ROTATE_INTERVAL_MS = 180000;
 
+    function cleanUiTitle(str) {
+      return String(str)
+        .replace(/&amp;/g, "&")
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;|&apos;/g, "'")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;")
@@ -1483,10 +1555,11 @@
     function playPlaylist(playlistId, shouldScroll = false) {
       const pl = PLAYLISTS.find(p => p.id === playlistId) || PLAYLISTS[0];
       if (!pl) return;
+      const cleanTitle = cleanUiTitle(pl.title);
       document.getElementById("main-yt-iframe").src = `https://www.youtube-nocookie.com/embed/videoseries?list=${pl.id}`;
-      document.getElementById("player-cat").textContent = "PLAYLIST ACTIVA";
-      document.getElementById("player-title").textContent = pl.title;
-      document.getElementById("player-desc").textContent = `Reproducción continua de "${pl.title}". Abre el menú superior derecho del video para saltar entre pistas.`;
+      document.getElementById("player-cat").textContent = "Playlist activa";
+      document.getElementById("player-title").textContent = cleanTitle;
+      document.getElementById("player-desc").textContent = `Reproducción continua de "${cleanTitle}". Abre el menú superior derecho del video para saltar entre pistas.`;
       document.getElementById("player-yt-link").href = `https://www.youtube.com/playlist?list=${pl.id}`;
       if (shouldScroll) {
         stopAutoRotate();
@@ -1496,9 +1569,10 @@
 
     function playSingleVideo(videoId, title) {
       stopAutoRotate();
+      const cleanTitle = cleanUiTitle(title);
       document.getElementById("main-yt-iframe").src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
-      document.getElementById("player-cat").textContent = "ESTRENO GYMTECH";
-      document.getElementById("player-title").textContent = title;
+      document.getElementById("player-cat").textContent = "Estreno GYMTECH";
+      document.getElementById("player-title").textContent = cleanTitle;
       document.getElementById("player-desc").textContent = `Reproduciendo sesión oficial de GYMTECH. Suscríbete al canal para no perderte nuevos lanzamientos.`;
       document.getElementById("player-yt-link").href = `https://www.youtube.com/watch?v=${videoId}`;
       document.getElementById("reproductor").scrollIntoView({ behavior: "smooth" });
@@ -1516,37 +1590,37 @@
 
       grid.innerHTML = filtered.map((pl, idx) => {
         const isCyan = idx % 2 === 0;
-        const borderHover = isCyan ? "hover:border-primary-container/60 hover:shadow-[0_0_24px_rgba(0,229,255,0.2)]" : "hover:border-secondary-container/60 hover:shadow-[0_0_24px_rgba(205,72,0,0.2)]";
+        const cardVariant = isCyan ? "gt-card" : "gt-card gt-card-amber";
         const badgeColor = isCyan ? "bg-primary-container text-surface-dim" : "bg-secondary-container text-on-secondary-container";
         const tagText = isCyan ? "text-primary-fixed-dim" : "text-secondary-fixed";
-        const safeTitle = escapeHtml(pl.title);
-        const countLabel = pl.count ? ` · ${pl.count}` : "";
+        const safeTitle = escapeHtml(cleanUiTitle(pl.title));
+        const countLabel = pl.count ? ` · ${pl.count} pistas` : "";
 
         return `
-          <article class="group relative flex flex-col rounded-xl bg-surface-container-low/80 border border-outline-variant/30 ${borderHover} transition-all duration-300 overflow-hidden">
+          <article class="${cardVariant} group relative flex flex-col rounded-xl overflow-hidden">
             <div class="relative w-full aspect-video overflow-hidden bg-surface-container-high">
               <button type="button" onclick="playPlaylist('${pl.id}', true)" class="w-full h-full block text-left">
                 ${pl.thumb
-                  ? `<img src="${pl.thumb}" alt="${safeTitle}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />`
-                  : `<div class="w-full h-full bg-gradient-to-br from-surface-container-high to-surface-dim flex items-center justify-center"><span class="font-headline-sm italic font-extrabold text-primary-container/40">GYMTECH</span></div>`
+                  ? `<img src="${pl.thumb}" alt="${safeTitle}" loading="lazy" class="w-full h-full object-cover" />`
+                  : `<div class="w-full h-full bg-surface-container-high flex items-center justify-center"><span class="font-headline-sm italic font-extrabold text-primary-container/40">GYMTECH</span></div>`
                 }
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-dim/85 backdrop-blur border border-primary-container/40 font-mono text-label-sm text-primary-container font-bold">#${String(idx + 1).padStart(2, "0")}${countLabel}</span>
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded ${badgeColor} font-mono text-label-sm font-extrabold">PLAYLIST</span>
-                <span class="absolute inset-0 m-auto w-12 h-12 rounded-full ${badgeColor} flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
-                  <span class="material-symbols-outlined text-[26px]" style="font-variation-settings:'FILL' 1;">play_arrow</span>
+                <span class="absolute inset-0 m-auto w-11 h-11 rounded-full ${badgeColor} flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
+                  <span class="material-symbols-outlined text-[24px]" style="font-variation-settings:'FILL' 1;">play_arrow</span>
                 </span>
               </button>
             </div>
 
-            <div class="p-space-sm flex flex-col justify-between flex-1 gap-space-xs">
-              <h3 class="font-title-md text-[15px] leading-snug text-on-surface font-extrabold group-hover:text-primary-container transition-colors line-clamp-2">
-                <a href="https://www.youtube.com/playlist?list=${pl.id}" onclick="event.preventDefault(); playPlaylist('${pl.id}', true)" class="text-left">${safeTitle}</a>
-              </h3>
+            <div class="p-3.5 flex flex-col justify-between flex-1 gap-2">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-semibold ${tagText}">#${String(idx + 1).padStart(2, "0")}${countLabel}</span>
+                <h3 class="font-title-md text-[14px] leading-snug text-on-surface font-bold group-hover:text-primary-container transition-colors line-clamp-2">
+                  <a href="https://www.youtube.com/playlist?list=${pl.id}" onclick="event.preventDefault(); playPlaylist('${pl.id}', true)" class="text-left">${safeTitle}</a>
+                </h3>
+              </div>
 
-              <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 mt-2">
-                <button type="button" onclick="playPlaylist('${pl.id}', true)" class="font-label-sm text-label-sm ${tagText} font-bold uppercase tracking-wider hover:underline">
-                  ▶ Reproducir Lista
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+                <button type="button" onclick="playPlaylist('${pl.id}', true)" class="text-xs ${tagText} font-semibold hover:underline">
+                  Reproducir
                 </button>
                 <a class="text-on-surface-variant hover:text-error transition-colors" href="https://www.youtube.com/playlist?list=${pl.id}" rel="noopener noreferrer" target="_blank" title="Abrir en YouTube">
                   <span class="material-symbols-outlined text-[18px]">smart_display</span>
@@ -1563,35 +1637,37 @@
       if (RECENT_VIDEOS.length === 0) return;
 
       grid.innerHTML = RECENT_VIDEOS.slice(0, 6).map((v, idx) => {
-        const safeTitle = escapeHtml(v.title);
-        const jsTitle = JSON.stringify(v.title).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        const clean = cleanUiTitle(v.title);
+        const safeTitle = escapeHtml(clean);
+        const jsTitle = escapeHtml(JSON.stringify(clean));
+        const bpmMatch = clean.match(/\b(\d{2,3})\s*BPM\b/i);
+        const bpmLabel = bpmMatch ? `${bpmMatch[1]} BPM` : "GYMTECH";
+
         return `
-        <article class="group relative flex flex-col rounded-xl bg-surface-container-low border border-outline-variant/30 hover:border-primary-container/70 shadow-lg hover:shadow-[0_0_30px_rgba(0,229,255,0.2)] transition-all duration-300 overflow-hidden">
+        <article class="gt-card group relative flex flex-col rounded-xl overflow-hidden">
           <button type="button" onclick="playSingleVideo('${v.videoId}', ${jsTitle})" class="relative w-full aspect-video overflow-hidden bg-surface-dim block text-left">
-            <img src="${v.thumb}" alt="${safeTitle}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-surface-dim via-transparent to-transparent"></div>
-            <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-error text-white font-label-sm text-label-sm font-extrabold uppercase tracking-wider flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
-              ESTRENO #${idx + 1}
-            </div>
-            <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+            <img src="${v.thumb}" alt="${safeTitle}" loading="lazy" class="w-full h-full object-cover" />
+            <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-primary-container text-surface-dim flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity shadow-lg">
               <span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">play_arrow</span>
             </span>
           </button>
 
           <div class="p-space-md flex flex-col justify-between flex-1 gap-space-sm">
             <div class="flex flex-col gap-1">
-              <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed-dim">GYMTECH Oficial</span>
+              <div class="flex items-center justify-between text-[11px] font-mono">
+                <span class="text-error font-bold">Estreno #${idx + 1}</span>
+                <span class="text-primary-fixed-dim">${bpmLabel}</span>
+              </div>
               <h3 class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary-container transition-colors line-clamp-2">
                 <a href="https://www.youtube.com/watch?v=${v.videoId}" onclick="event.preventDefault(); playSingleVideo('${v.videoId}', ${jsTitle})">${safeTitle}</a>
               </h3>
             </div>
 
-            <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 text-on-surface-variant font-label-sm text-label-sm">
-              <button type="button" onclick="playSingleVideo('${v.videoId}', ${jsTitle})" class="text-primary-fixed font-bold uppercase hover:underline">
-                ▶ Reproducir Aquí
+            <div class="flex items-center justify-between pt-space-xs border-t border-outline-variant/20 text-on-surface-variant text-xs">
+              <button type="button" onclick="playSingleVideo('${v.videoId}', ${jsTitle})" class="text-primary-fixed font-semibold hover:underline">
+                Reproducir Aquí
               </button>
-              <a href="https://www.youtube.com/watch?v=${v.videoId}" target="_blank" rel="noopener noreferrer" class="hover:text-error font-bold">
+              <a href="https://www.youtube.com/watch?v=${v.videoId}" target="_blank" rel="noopener noreferrer" class="hover:text-error font-semibold transition-colors">
                 YouTube ↗
               </a>
             </div>
@@ -1708,8 +1784,8 @@
 
       if (!sections.length || !("IntersectionObserver" in window)) return;
 
-      const activeClasses = ["text-primary-fixed-dim", "bg-primary-container/15", "border-b-2", "border-primary-container"];
-      const inactiveClasses = ["text-on-surface-variant"];
+      const activeClasses = ["text-primary-fixed-dim", "bg-primary-container/10", "border-b-2", "border-primary-container", "font-semibold"];
+      const inactiveClasses = ["text-on-surface-variant", "font-medium"];
 
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
