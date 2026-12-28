@@ -1,8 +1,12 @@
-const CACHE_NAME = "gymtech-pulse-v2.4.0";
+const CACHE_NAME = "gymtech-pulse-v2.5.0";
 const APP_SHELL = [
   "./",
   "./manifest.webmanifest",
   "./logo-gymtech.webp",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png",
+  "./icons/apple-touch-icon.png",
   "./images/anatomy-3d.png",
   "./images/ex-incline-stitch.jpg",
   "./images/ex-pull.jpg",
