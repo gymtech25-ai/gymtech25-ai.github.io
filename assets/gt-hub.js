@@ -11,11 +11,15 @@
   var isLocal =
     location.hostname === "localhost" || location.hostname === "127.0.0.1";
 
-  window.dataLayer = window.dataLayer || [];
-  function gtag() {
-    window.dataLayer.push(arguments);
-  }
-  window.gtag = window.gtag || gtag;
+  try {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+    if (typeof window.gtag !== "function") {
+      window.gtag = gtag;
+    }
+  } catch (_) {}
 
   if (!isLocal) {
     gtag("js", new Date());
