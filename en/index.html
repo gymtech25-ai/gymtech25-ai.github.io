@@ -48,6 +48,7 @@
 
   <link rel="stylesheet" href="/assets/tailwind.min.css" />
   <link rel="stylesheet" href="/assets/scrollcraft.css" />
+  <script defer src="/assets/telemetry.js"></script>
 
   <style>
     /* Hallmark · built: gymtech25-ai.github.io · redesign: scroll-craft · genre: audio-tech */
@@ -661,7 +662,11 @@
               </a>
               <a href="https://github.com/gymtech25-ai/gymtech-pulse-releases/releases/latest/download/gymtech-pulse.apk" class="flex items-center justify-center gap-2 px-space-lg py-3 bg-surface-container-high border border-primary-container/50 text-primary-fixed text-[13px] font-semibold rounded-lg hover:bg-primary-container hover:text-surface-dim transition-colors">
                 <span class="material-symbols-outlined text-[20px]">download</span>
-                <span>Download Android APK (v1.0.0)</span>
+                <span>Download Android APK (<span data-apk-version>v1.0.5</span>)</span>
+              </a>
+              <a href="../pulse/manual/" class="flex items-center justify-center gap-1.5 px-4 py-3 bg-surface-container-low border border-outline-variant/40 text-on-surface text-[13px] font-semibold rounded-lg hover:border-tertiary-fixed hover:text-tertiary-fixed transition-colors">
+                <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                <span>User Guide</span>
               </a>
               <a href="https://github.com/gymtech25-ai/gymtech-pulse-releases/releases/latest" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 px-3 py-2 text-on-surface-variant hover:text-primary-fixed font-mono text-[11px] transition-colors">
                 <span class="material-symbols-outlined text-[15px]">verified_user</span>
@@ -1041,13 +1046,20 @@
       const pl = PLAYLISTS.find(p => p.id === playlistId) || PLAYLISTS[0];
       if (!pl) return;
       const cleanTitle = cleanUiTitle(pl.title);
-      document.getElementById("main-yt-iframe").src = `https://www.youtube-nocookie.com/embed/videoseries?list=${pl.id}`;
+      const autoplayParam = shouldScroll ? "&autoplay=1" : "";
+      document.getElementById("main-yt-iframe").src = `https://www.youtube-nocookie.com/embed/videoseries?list=${pl.id}&rel=0&enablejsapi=1${autoplayParam}`;
       document.getElementById("player-cat").textContent = "Active playlist";
       document.getElementById("player-title").textContent = cleanTitle;
       document.getElementById("player-desc").textContent = `Continuous playback of "${cleanTitle}". Open the playlist menu in the top-right corner of the video to skip tracks.`;
       document.getElementById("player-yt-link").href = `https://www.youtube.com/playlist?list=${pl.id}`;
       if (shouldScroll) {
         stopAutoRotate();
+        if (window.gtTrack) {
+          window.gtTrack("portal_playlist_select", {
+            playlist_id: pl.id,
+            playlist_title: cleanTitle,
+          });
+        }
         document.getElementById("reproductor").scrollIntoView({ behavior: "smooth" });
       }
     }
@@ -1055,11 +1067,17 @@
     function playSingleVideo(videoId, title) {
       stopAutoRotate();
       const cleanTitle = cleanUiTitle(title);
-      document.getElementById("main-yt-iframe").src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+      document.getElementById("main-yt-iframe").src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1&enablejsapi=1`;
       document.getElementById("player-cat").textContent = "GYMTECH release";
       document.getElementById("player-title").textContent = cleanTitle;
       document.getElementById("player-desc").textContent = `Playing official GYMTECH workout session. Subscribe on YouTube to never miss new releases.`;
       document.getElementById("player-yt-link").href = `https://www.youtube.com/watch?v=${videoId}`;
+      if (window.gtTrack) {
+        window.gtTrack("portal_video_select", {
+          video_id: videoId,
+          video_title: cleanTitle,
+        });
+      }
       document.getElementById("reproductor").scrollIntoView({ behavior: "smooth" });
     }
 
@@ -1229,6 +1247,7 @@
         });
         feedback.textContent = `Done! We registered ${email} to notify you on upcoming drops.`;
         feedback.classList.remove("hidden");
+        if (window.gtTrack) window.gtTrack("newsletter_signup", { form_location: "portal_en" });
         e.target.reset();
       } catch (err) {
         feedback.textContent = "Unable to connect right now. Please try again in a few seconds.";
