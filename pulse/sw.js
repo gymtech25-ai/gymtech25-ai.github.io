@@ -1,4 +1,4 @@
-const CACHE_NAME = "gymtech-pulse-v2.6.1";
+const CACHE_NAME = "gymtech-pulse-v2.6.2";
 const APP_SHELL = [
   "./",
   "./manifest.webmanifest",
@@ -45,6 +45,21 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
+        .then((networkRes) => {
+          if (networkRes && networkRes.status === 200) {
+            const copy = networkRes.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return networkRes;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match(SHELL_URL)))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(req).then((cached) => {
